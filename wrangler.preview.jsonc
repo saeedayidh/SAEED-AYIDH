@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "saeed-ayidh-preview",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "ce656c25-1a94-4302-8606-9ad93f18d476",
       "migrations_dir": "cloudflare/migrations"
     }
   ],
