@@ -8,8 +8,9 @@ const snapshot=publicSnapshot(JSON.parse(readFileSync(source,'utf8')));
 const quote=s=>"'"+s.replaceAll("'","''")+"'";
 const rows=Object.entries(snapshot).map(([key,value])=>{
   const serialized=JSON.stringify(value);
-  if(Buffer.byteLength(serialized)>90000) throw new Error('Field '+key+' exceeds safe SQL statement size; split migration before importing');
-  return 'INSERT INTO public_cms(field,value) VALUES ('+quote(key)+','+quote(serialized)+');';
+  const statement='INSERT INTO public_cms(field,value) VALUES ('+quote(key)+','+quote(serialized)+');';
+  if(Buffer.byteLength(statement)>90000) throw new Error('Field '+key+' exceeds safe SQL statement size; split migration before importing');
+  return statement;
 });
 if(!rows.length) throw new Error('No supported public fields');
 process.stdout.write(['DELETE FROM public_cms;',...rows,''].join('\n'));
