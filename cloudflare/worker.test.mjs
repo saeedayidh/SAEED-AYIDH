@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+import {publicSnapshot} from './public-cms.mjs';
+const env={MIGRATION_PREVIEW:'true',DB:{prepare:()=>({first:async()=>({ok:1}),all:async()=>({results:[{field:'news',value:'[]'},{field:'submissions',value:'[{"email":"private@example.com"}]'},{field:'admin',value:'{"hash":"private"}'}]})})},ASSETS:{fetch:async()=>new Response('preview') }};
+const req=(p,method='GET')=>new Request('https://preview.example'+p,{method});
+test('export excludes private and unknown fields',()=>assert.deepEqual(publicSnapshot({news:[],submissions:[{email:'private@example.com'}],admin:{hash:'private'},unknown:1}),{news:[]}));
+test('public API excludes private records even if accidentally stored',async()=>{const r=await worker.fetch(req('/api/cms'),env);assert.equal(r.status,200);assert.deepEqual(await r.json(),{data:{news:[]}})});
+test('preview never accepts admin changes or submissions',async()=>{for(const [path,method] of [['/api/admin/login','POST'],['/api/admin/cms','PUT'],['/api/submissions','POST'],['/api/admin/media/upload','POST']]) assert.equal((await worker.fetch(req(path,method),env)).status,503)});
+test('attachments disabled without scanner',async()=>assert.equal((await (await worker.fetch(req('/api/submissions/attachments/status'),env)).json()).enabled,false));
+test('private object keys never read',async()=>{const mock={...env,MEDIA:{get:()=>{throw Error('unexpected read')}}};assert.equal((await worker.fetch(req('/media/private.pdf'),mock)).status,404)});
+test('preview disables indexing and fails closed on missing mode',async()=>{const r=await worker.fetch(req('/'),env);assert.equal(r.headers.get('X-Robots-Tag'),'noindex, nofollow');assert.equal((await worker.fetch(req('/'),{})).status,503)});
