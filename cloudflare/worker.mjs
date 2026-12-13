@@ -34,9 +34,16 @@ async function media(request,env,pathname) {
 }
 export default {
   async fetch(request, env) {
-    const pathname = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const pathname = url.pathname;
+    const official = ['saeedbinayidh.com','www.saeedbinayidh.com'].includes(url.hostname);
     if (env.MIGRATION_PREVIEW !== 'true') return json(503,{error:'preview_configuration_required'});
     try {
+      if (pathname === '/robots.txt' && ['GET','HEAD'].includes(request.method)) {
+        const robotsHeaders = {...security,'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-cache'};
+        if(official)delete robotsHeaders['X-Robots-Tag'];
+        return new Response(request.method==='HEAD'?null:official?'User-agent: *\nDisallow: /admin\nDisallow: /api/\n':'User-agent: *\nDisallow: /\n',{headers:robotsHeaders});
+      }
       if (pathname === '/api/health' && request.method === 'GET') {
         const result=await env.DB.prepare('SELECT 1 AS ok').first();
         return json(200,{ok:result?.ok===1,mode:env.SMART_WRITES==='true'?'smart_links_migration_preview':'read_only_migration_preview'});
@@ -76,6 +83,7 @@ export default {
       const asset = await env.ASSETS.fetch(request);
       const headers=new Headers(asset.headers);
       for (const [key,value] of Object.entries(security)) headers.set(key,value);
+      if(official && !/^\/admin(?:\/|$)/.test(pathname))headers.delete('X-Robots-Tag');
       return new Response(asset.body,{status:asset.status,statusText:asset.statusText,headers});
     } catch {
       return json(503,{error:'preview_storage_unavailable'});
