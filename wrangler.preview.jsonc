@@ -20,5 +20,11 @@
   ],
   "vars": {
     "MIGRATION_PREVIEW": "true"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SAEED_MEDIA",
+      "id": "34d591d1a4714a88a09f7dc54e716580"
+    }
+  ]
 }
