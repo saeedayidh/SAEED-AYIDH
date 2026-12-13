@@ -1,4 +1,5 @@
 import { PUBLIC_FIELD_SET } from './public-cms.mjs';
+import { readLink, validPath } from './public-links.mjs';
 
 const security = {
   'X-Content-Type-Options':'nosniff',
@@ -13,8 +14,8 @@ const security = {
 function json(status, data) {
   return Response.json(data, {status, headers:{...security,'Cache-Control':'no-store'}});
 }
-// Only the four previously public, referenced images copied from Render are served.
-const approvedMedia = new Set(["1789518542185-7112b6f1665e2355.png","1789518542278-5aeec0e9ee446651.jpg","1789518542977-e66f403392bf0266.png","1789518543535-8811c889433d2625.png"]);
+// Previously public CMS images and smart-link artwork; other keys stay staged.
+const approvedMedia = new Set(["1789518542185-7112b6f1665e2355.png","1789518542278-5aeec0e9ee446651.jpg","1789518542977-e66f403392bf0266.png","1789518543535-8811c889433d2625.png","smart-8e5125ad225d45e2f1272fc1b55861b0.png","smart-cb28669ab415fc935126841ad82561e7.png"]);
 async function media(request,env,pathname) {
   const name=pathname.slice('/media/'.length);
   if (!approvedMedia.has(name) || !env.SAEED_MEDIA) return json(404,{error:'not_found'});
@@ -42,6 +43,12 @@ export default {
           const {results} = await env.DB.prepare('SELECT field,value FROM public_cms').all();
           const data = Object.fromEntries(results.filter(row=>PUBLIC_FIELD_SET.has(row.field)).map(row=>[row.field,JSON.parse(row.value)]));
           return json(200,{data:Object.keys(data).length?data:null});
+        }
+        if (pathname === '/api/smart-links' && request.method === 'GET') {
+          const path=new URL(request.url).searchParams.get('path');
+          if (!validPath(path)) return json(400,{error:'invalid_path'});
+          const profile=await readLink(env.DB,path);
+          return profile?json(200,{profile}):json(404,{error:'not_found'});
         }
         // Never acknowledge mutations until their persistence and security are ported.
         return json(503,{error:'migration_preview_read_only'});
