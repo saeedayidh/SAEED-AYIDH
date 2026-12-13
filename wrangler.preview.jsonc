@@ -16,12 +16,18 @@
       "database_name": "saeed-ayidh-preview",
       "database_id": "ce656c25-1a94-4302-8606-9ad93f18d476",
       "migrations_dir": "cloudflare/migrations"
+    },
+    {
+      "binding": "INBOX",
+      "database_name": "saeed-ayidh-inbox",
+      "database_id": "02115369-5fa3-4e77-b8e2-e261899a8b94"
     }
   ],
   "vars": {
     "MIGRATION_PREVIEW": "true",
     "SMART_WRITES": "true",
-    "PUBLIC_TOOLS": "true"
+    "PUBLIC_TOOLS": "true",
+    "FORMS": "true"
   },
   "kv_namespaces": [
     {
