@@ -59,7 +59,7 @@ export default {
           const metric=await metrics(request,env,pathname,json);
           if(metric)return metric;
           if(request.method==='GET'){
-            const download=await wallpaper(pathname,json,security);
+            const download=await wallpaper(pathname,json,security,env.SAEED_MEDIA);
             if(download)return download;
           }
         }
