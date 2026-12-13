@@ -1,0 +1,62 @@
+import { PUBLIC_FIELD_SET } from './public-cms.mjs';
+
+const security = {
+  'X-Content-Type-Options':'nosniff',
+  'X-Frame-Options':'DENY',
+  'Referrer-Policy':'strict-origin-when-cross-origin',
+  'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy':'same-origin',
+  'Cross-Origin-Resource-Policy':'same-origin',
+  'Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self' data: blob: https://www.youtube.com https://www.youtube-nocookie.com",
+  'X-Robots-Tag':'noindex, nofollow'
+};
+function json(status, data) {
+  return Response.json(data, {status, headers:{...security,'Cache-Control':'no-store'}});
+}
+// Only the four previously public, referenced images copied from Render are served.
+const approvedMedia = new Set(["1789518542185-7112b6f1665e2355.png","1789518542278-5aeec0e9ee446651.jpg","1789518542977-e66f403392bf0266.png","1789518543535-8811c889433d2625.png"]);
+async function media(request,env,pathname) {
+  const name=pathname.slice('/media/'.length);
+  if (!approvedMedia.has(name) || !env.SAEED_MEDIA) return json(404,{error:'not_found'});
+  const bytes=await env.SAEED_MEDIA.get('staged-media/'+name,'arrayBuffer');
+  if (!bytes) return json(404,{error:'not_found'});
+  const b=new Uint8Array(bytes);
+  const png=name.endsWith('.png');
+  const valid=png ? b.length>=8 && [137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v) : b.length>=3 && b[0]===255 && b[1]===216 && b[2]===255;
+  if (!valid || b.length>8*1024*1024) return json(404,{error:'invalid_image'});
+  return new Response(request.method==='HEAD'?null:bytes,{headers:{...security,'Content-Type':png?'image/png':'image/jpeg','Cache-Control':'public, max-age=3600','Content-Length':String(bytes.byteLength)}});
+}
+export default {
+  async fetch(request, env) {
+    const pathname = new URL(request.url).pathname;
+    if (env.MIGRATION_PREVIEW !== 'true') return json(503,{error:'preview_configuration_required'});
+    try {
+      if (pathname === '/api/health' && request.method === 'GET') {
+        const result=await env.DB.prepare('SELECT 1 AS ok').first();
+        return json(200,{ok:result?.ok===1,mode:'read_only_migration_preview'});
+      }
+      if (pathname.startsWith('/api/')) {
+        if (pathname === '/api/admin/session' && request.method === 'GET') return json(200,{authenticated:false,email:null});
+        if (pathname === '/api/submissions/attachments/status' && request.method === 'GET') return json(200,{enabled:false,maxFiles:0,maxFileBytes:0,maxTotalBytes:0});
+        if (pathname === '/api/cms' && request.method === 'GET') {
+          const {results} = await env.DB.prepare('SELECT field,value FROM public_cms').all();
+          const data = Object.fromEntries(results.filter(row=>PUBLIC_FIELD_SET.has(row.field)).map(row=>[row.field,JSON.parse(row.value)]));
+          return json(200,{data:Object.keys(data).length?data:null});
+        }
+        // Never acknowledge mutations until their persistence and security are ported.
+        return json(503,{error:'migration_preview_read_only'});
+      }
+      if (pathname.startsWith('/media/')) {
+        if (!['GET','HEAD'].includes(request.method)) return json(405,{error:'method_not_allowed'});
+        return await media(request,env,pathname);
+      }
+      if (!['GET','HEAD'].includes(request.method)) return json(405,{error:'method_not_allowed'});
+      const asset = await env.ASSETS.fetch(request);
+      const headers=new Headers(asset.headers);
+      for (const [key,value] of Object.entries(security)) headers.set(key,value);
+      return new Response(asset.body,{status:asset.status,statusText:asset.statusText,headers});
+    } catch {
+      return json(503,{error:'preview_storage_unavailable'});
+    }
+  }
+};
