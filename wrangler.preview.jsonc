@@ -19,7 +19,8 @@
     }
   ],
   "vars": {
-    "MIGRATION_PREVIEW": "true"
+    "MIGRATION_PREVIEW": "true",
+    "SMART_WRITES": "true"
   },
   "kv_namespaces": [
     {
