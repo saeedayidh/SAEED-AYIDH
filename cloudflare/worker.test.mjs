@@ -38,3 +38,12 @@ test('public smart-link reads omit edit secrets while writes stay disabled',asyn
  assert.equal((await worker.fetch(req('/api/smart-links','POST'),mock)).status,503);
  assert.equal((await worker.fetch(req('/api/smart-links?path=invalid'),mock)).status,400);
 });
+
+test('official hosts allow indexing but preview and admin stay noindex',async()=>{
+ for(const host of ['saeedbinayidh.com','www.saeedbinayidh.com']){
+  const r=await worker.fetch(new Request('https://'+host+'/'),env);assert.equal(r.headers.get('X-Robots-Tag'),null);
+  const robots=await worker.fetch(new Request('https://'+host+'/robots.txt'),env);assert.equal(robots.headers.get('X-Robots-Tag'),null);assert.match(await robots.text(),/Disallow: \/api\//);
+  const admin=await worker.fetch(new Request('https://'+host+'/admin'),env);assert.equal(admin.headers.get('X-Robots-Tag'),'noindex, nofollow');
+ }
+ const preview=await worker.fetch(req('/robots.txt'),env);assert.equal(await preview.text(),'User-agent: *\nDisallow: /\n');
+});
