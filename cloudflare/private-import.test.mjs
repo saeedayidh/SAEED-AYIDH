@@ -22,3 +22,11 @@ test('reject malformed backup and oversized rows',()=>{
 test('reject smart link path mismatch',()=>{
  assert.throws(()=>prepareRestore(name=>name==='saeed-smart-links.json'?Buffer.from(JSON.stringify({version:1,profiles:{'/go/wrong':{username:'test',path:'/go/test',editHash:'a'.repeat(64)}}})):read(name)));
 });
+
+test('preserve a legacy link without creating edit credentials or a modern lookup row',()=>{
+ const legacy={path:'/go/legacy',name:'Legacy'};
+ const result=prepareRestore(name=>name==='saeed-smart-links.json'?Buffer.from(JSON.stringify({version:1,profiles:{...files['saeed-smart-links.json'].profiles,'/go/legacy':legacy}})):read(name));
+ assert.equal(result.profiles,1);assert.equal(result.legacyProfiles,1);
+ assert.ok(result.sql.includes(JSON.stringify(legacy)));
+ assert.equal(result.sql.split('\n').filter(line=>line.startsWith('INSERT INTO private_smart_links ')).length,1);
+});
