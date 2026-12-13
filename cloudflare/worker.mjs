@@ -13,14 +13,18 @@ const security = {
 function json(status, data) {
   return Response.json(data, {status, headers:{...security,'Cache-Control':'no-store'}});
 }
-const mediaTypes = {jpg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'};
+// Only the four previously public, referenced images copied from Render are served.
+const approvedMedia = new Set(["1789518542185-7112b6f1665e2355.png","1789518542278-5aeec0e9ee446651.jpg","1789518542977-e66f403392bf0266.png","1789518543535-8811c889433d2625.png"]);
 async function media(request,env,pathname) {
-  const match=/^\/media\/((?:\d{10,17}-[a-f0-9]{32}|smart-[a-f0-9]{32})\.(jpg|png|webp|gif))$/.exec(pathname);
-  if (!match || !env.MEDIA) return json(404,{error:'not_found'});
-  const obj = await env.MEDIA.get('public-media/'+match[1]);
-  if (!obj) return json(404,{error:'not_found'});
-  if (request.method==='HEAD') await obj.body?.cancel();
-  return new Response(request.method==='HEAD'?null:obj.body,{headers:{...security,'Content-Type':mediaTypes[match[2]],'Cache-Control':'public, max-age=3600','ETag':obj.httpEtag,'Content-Length':String(obj.size)}});
+  const name=pathname.slice('/media/'.length);
+  if (!approvedMedia.has(name) || !env.SAEED_MEDIA) return json(404,{error:'not_found'});
+  const bytes=await env.SAEED_MEDIA.get('staged-media/'+name,'arrayBuffer');
+  if (!bytes) return json(404,{error:'not_found'});
+  const b=new Uint8Array(bytes);
+  const png=name.endsWith('.png');
+  const valid=png ? b.length>=8 && [137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v) : b.length>=3 && b[0]===255 && b[1]===216 && b[2]===255;
+  if (!valid || b.length>8*1024*1024) return json(404,{error:'invalid_image'});
+  return new Response(request.method==='HEAD'?null:bytes,{headers:{...security,'Content-Type':png?'image/png':'image/jpeg','Cache-Control':'public, max-age=3600','Content-Length':String(bytes.byteLength)}});
 }
 export default {
   async fetch(request, env) {
