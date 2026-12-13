@@ -10,3 +10,23 @@ test('preview never accepts admin changes or submissions',async()=>{for(const [p
 test('attachments disabled without scanner',async()=>assert.equal((await (await worker.fetch(req('/api/submissions/attachments/status'),env)).json()).enabled,false));
 test('private object keys never read',async()=>{const mock={...env,MEDIA:{get:()=>{throw Error('unexpected read')}}};assert.equal((await worker.fetch(req('/media/private.pdf'),mock)).status,404)});
 test('preview disables indexing and fails closed on missing mode',async()=>{const r=await worker.fetch(req('/'),env);assert.equal(r.headers.get('X-Robots-Tag'),'noindex, nofollow');assert.equal((await worker.fetch(req('/'),{})).status,503)});
+
+test('KV serves an approved legacy image and refuses unapproved keys',async()=>{
+  const name="1789518542185-7112b6f1665e2355.png";
+  const png=Uint8Array.from([137,80,78,71,13,10,26,10]).buffer;
+  const keys=[];
+  const mock={...env,SAEED_MEDIA:{get:async(key,type)=>{keys.push(key);assert.equal(type,'arrayBuffer');return png;}}};
+  const r=await worker.fetch(req('/media/'+name),mock);
+  assert.equal(r.status,200);
+  assert.equal(r.headers.get('Content-Type'),'image/png');
+  assert.deepEqual(new Uint8Array(await r.arrayBuffer()),new Uint8Array(png));
+  const h=await worker.fetch(req('/media/'+name,'HEAD'),mock);
+  assert.equal(h.status,200);assert.equal(h.body,null);
+  assert.equal((await worker.fetch(req('/media/1789518491065-bea71efdcba1afc4.png'),mock)).status,404);
+  assert.equal((await worker.fetch(req('/media/'+name,'POST'),mock)).status,405);
+  assert.deepEqual(keys,['staged-media/'+name,'staged-media/'+name]);
+});
+test('KV refuses incorrect file signatures',async()=>{
+  const mock={...env,SAEED_MEDIA:{get:async()=>Uint8Array.from([1,2,3]).buffer}};
+  assert.equal((await worker.fetch(req('/media/1789518542185-7112b6f1665e2355.png'),mock)).status,404);
+});
