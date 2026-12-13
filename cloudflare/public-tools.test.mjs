@@ -32,10 +32,12 @@ test('prompt counts deduplicate signed cookies and refuse invalid ids',async()=>
  const invalid='/api/image-prompts/copy/not-a-prompt';assert.equal((await metrics(request(invalid,'POST'),env,invalid,json)).status,404);
  sqlite.close();
 });
-test('wallpaper downloads use the existing fixed source list and reject non-JPEGs',async()=>{
- const path='/api/wallpapers/1/download';
- const r=await wallpaper(path,json,{},async url=>{assert.match(url,/^https:\/\/gcdn\.picsart\.com\//);return new Response(Uint8Array.from([255,216,255,0]),{headers:{'content-type':'image/jpeg'}});});
- assert.equal(r.status,200);assert.equal(r.headers.get('content-disposition'),'attachment; filename="saeed-wallpaper-1.jpg"');
- assert.equal((await wallpaper('/api/wallpapers/101/download',json,{})).status,404);
- assert.equal((await wallpaper(path,json,{},async()=>new Response('bad',{headers:{'content-type':'image/jpeg'}}))).status,502);
+test('wallpaper downloads stream verified KV files and preserve 100 resource IDs',async()=>{
+ const bytes=Uint8Array.from([255,216,255,0]);
+ const kv={getWithMetadata:async(key,type)=>{assert.equal(key,'wallpaper-v1/1.jpg');assert.equal(type,'stream');return {value:new Response(bytes).body,metadata:{size:4,sha256:'a'.repeat(64)}};}};
+ const r=await wallpaper('/api/wallpapers/26/download',json,{},kv);
+ assert.equal(r.status,200);assert.equal(r.headers.get('content-disposition'),'attachment; filename="saeed-wallpaper-26.jpg"');
+ assert.deepEqual(new Uint8Array(await r.arrayBuffer()),bytes);
+ assert.equal((await wallpaper('/api/wallpapers/101/download',json,{},kv)).status,404);
+ assert.equal((await wallpaper('/api/wallpapers/1/download',json,{}, {getWithMetadata:async()=>({value:null,metadata:null})})).status,502);
 });
