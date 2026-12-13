@@ -30,3 +30,11 @@ test('KV refuses incorrect file signatures',async()=>{
   const mock={...env,SAEED_MEDIA:{get:async()=>Uint8Array.from([1,2,3]).buffer}};
   assert.equal((await worker.fetch(req('/media/1789518542185-7112b6f1665e2355.png'),mock)).status,404);
 });
+
+test('public smart-link reads omit edit secrets while writes stay disabled',async()=>{
+ const mock={...env,DB:{prepare:()=>({bind:()=>({first:async()=>({value:JSON.stringify({path:'/go/test',name:'Test',editHash:'private'})})})})}};
+ const r=await worker.fetch(req('/api/smart-links?path=%2Fgo%2Ftest'),mock);assert.equal(r.status,200);assert.equal((await r.json()).profile.name,'Test');
+ const r2=await worker.fetch(req('/api/smart-links?path=%2Fgo%2Ftest'),mock);assert.ok(!JSON.stringify(await r2.json()).includes('private'));
+ assert.equal((await worker.fetch(req('/api/smart-links','POST'),mock)).status,503);
+ assert.equal((await worker.fetch(req('/api/smart-links?path=invalid'),mock)).status,400);
+});
