@@ -2,6 +2,7 @@ import { PUBLIC_FIELD_SET } from './public-cms.mjs';
 import { readLink, validPath } from './public-links.mjs';
 import { writeLink, imageType } from './smart-writes.mjs';
 import { metrics, wallpaper } from './public-tools.mjs';
+import { submit } from './forms.mjs';
 
 const security = {
   'X-Content-Type-Options':'nosniff',
@@ -63,6 +64,7 @@ export default {
             if(download)return download;
           }
         }
+        if (env.FORMS==='true' && request.method==='POST' && ['/api/subscriptions','/api/submissions'].includes(pathname)) return await submit(request,env,pathname,json);
         // Never acknowledge mutations until their persistence and security are ported.
         return json(503,{error:'migration_preview_read_only'});
       }
