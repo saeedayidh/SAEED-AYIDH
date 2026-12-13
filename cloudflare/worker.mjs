@@ -1,5 +1,6 @@
 import { PUBLIC_FIELD_SET } from './public-cms.mjs';
 import { readLink, validPath } from './public-links.mjs';
+import { writeLink, imageType } from './smart-writes.mjs';
 
 const security = {
   'X-Content-Type-Options':'nosniff',
@@ -18,14 +19,16 @@ function json(status, data) {
 const approvedMedia = new Set(["1789518542185-7112b6f1665e2355.png","1789518542278-5aeec0e9ee446651.jpg","1789518542977-e66f403392bf0266.png","1789518543535-8811c889433d2625.png","smart-8e5125ad225d45e2f1272fc1b55861b0.png","smart-cb28669ab415fc935126841ad82561e7.png"]);
 async function media(request,env,pathname) {
   const name=pathname.slice('/media/'.length);
-  if (!approvedMedia.has(name) || !env.SAEED_MEDIA) return json(404,{error:'not_found'});
-  const bytes=await env.SAEED_MEDIA.get('staged-media/'+name,'arrayBuffer');
+  const staged=approvedMedia.has(name);
+  const live=env.SMART_WRITES==='true'&&/^smart-[a-f0-9]{32}\.(png|jpg|webp)$/.test(name);
+  if ((!staged&&!live) || !env.SAEED_MEDIA) return json(404,{error:'not_found'});
+  const bytes=await env.SAEED_MEDIA.get((staged?'staged-media/':'smart-live/')+name,'arrayBuffer');
   if (!bytes) return json(404,{error:'not_found'});
   const b=new Uint8Array(bytes);
   const png=name.endsWith('.png');
-  const valid=png ? b.length>=8 && [137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v) : b.length>=3 && b[0]===255 && b[1]===216 && b[2]===255;
+  const valid=!staged?imageType(b)===name.split('.').pop():png ? b.length>=8 && [137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v) : b.length>=3 && b[0]===255 && b[1]===216 && b[2]===255;
   if (!valid || b.length>8*1024*1024) return json(404,{error:'invalid_image'});
-  return new Response(request.method==='HEAD'?null:bytes,{headers:{...security,'Content-Type':png?'image/png':'image/jpeg','Cache-Control':'public, max-age=3600','Content-Length':String(bytes.byteLength)}});
+  return new Response(request.method==='HEAD'?null:bytes,{headers:{...security,'Content-Type':png?'image/png':name.endsWith('.webp')?'image/webp':'image/jpeg','Cache-Control':'public, max-age=3600','Content-Length':String(bytes.byteLength)}});
 }
 export default {
   async fetch(request, env) {
@@ -34,7 +37,7 @@ export default {
     try {
       if (pathname === '/api/health' && request.method === 'GET') {
         const result=await env.DB.prepare('SELECT 1 AS ok').first();
-        return json(200,{ok:result?.ok===1,mode:'read_only_migration_preview'});
+        return json(200,{ok:result?.ok===1,mode:env.SMART_WRITES==='true'?'smart_links_migration_preview':'read_only_migration_preview'});
       }
       if (pathname.startsWith('/api/')) {
         if (pathname === '/api/admin/session' && request.method === 'GET') return json(200,{authenticated:false,email:null});
@@ -50,6 +53,7 @@ export default {
           const profile=await readLink(env.DB,path);
           return profile?json(200,{profile}):json(404,{error:'not_found'});
         }
+        if (pathname === '/api/smart-links' && ['POST','PUT'].includes(request.method) && env.SMART_WRITES==='true') return await writeLink(request,env,json);
         // Never acknowledge mutations until their persistence and security are ported.
         return json(503,{error:'migration_preview_read_only'});
       }
