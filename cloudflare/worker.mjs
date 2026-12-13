@@ -1,6 +1,7 @@
 import { PUBLIC_FIELD_SET } from './public-cms.mjs';
 import { readLink, validPath } from './public-links.mjs';
 import { writeLink, imageType } from './smart-writes.mjs';
+import { metrics, wallpaper } from './public-tools.mjs';
 
 const security = {
   'X-Content-Type-Options':'nosniff',
@@ -54,6 +55,14 @@ export default {
           return profile?json(200,{profile}):json(404,{error:'not_found'});
         }
         if (pathname === '/api/smart-links' && ['POST','PUT'].includes(request.method) && env.SMART_WRITES==='true') return await writeLink(request,env,json);
+        if (env.PUBLIC_TOOLS==='true') {
+          const metric=await metrics(request,env,pathname,json);
+          if(metric)return metric;
+          if(request.method==='GET'){
+            const download=await wallpaper(pathname,json,security);
+            if(download)return download;
+          }
+        }
         // Never acknowledge mutations until their persistence and security are ported.
         return json(503,{error:'migration_preview_read_only'});
       }
