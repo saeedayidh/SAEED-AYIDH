@@ -62,20 +62,15 @@ export async function metrics(req,env,path,json){
  }
  return null;
 }
-export async function wallpaper(path,json,security,fetcher=fetch){
+export async function wallpaper(path,json,security,kv){
  const match=/^\/api\/wallpapers\/(\d+)\/download$/.exec(path);
  if(!match)return null;
  const id=Number(match[1]);
  if(!Number.isSafeInteger(id)||id<1||id>100)return json(404,{error:'not_found'});
  try{
-  const source=sources[(id-1)%sources.length],url=new URL(source);
-  if(url.protocol!=='https:'||url.hostname!=='gcdn.picsart.com')throw Error('source');
-  const r=await fetcher(source,{signal:AbortSignal.timeout(15000),redirect:'error'});
-  if(!r.ok||!r.headers.get('content-type')?.startsWith('image/')||!r.body||Number(r.headers.get('content-length'))>12*1024*1024)throw Error('source');
-  const reader=r.body.getReader(),chunks=[];let size=0;
-  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>12*1024*1024){await reader.cancel();throw Error('size');}chunks.push(value);}}finally{reader.releaseLock();}
-  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}
-  if(bytes[0]!==255||bytes[1]!==216||bytes[2]!==255)throw Error('signature');
-  return new Response(bytes,{headers:{...security,'Content-Type':'image/jpeg','Content-Disposition':'attachment; filename="saeed-wallpaper-'+id+'.jpg"','Content-Length':String(size),'Cache-Control':'public, max-age=3600'}});
+  const index=(id-1)%sources.length+1;
+  const {value,metadata}=await kv.getWithMetadata('wallpaper-v1/'+index+'.jpg','stream');
+  if(!value||!Number.isSafeInteger(metadata?.size)||metadata.size<4||metadata.size>12*1024*1024||!/^[a-f0-9]{64}$/.test(metadata?.sha256||'')){await value?.cancel();throw Error('missing validated wallpaper');}
+  return new Response(value,{headers:{...security,'Content-Type':'image/jpeg','Content-Disposition':'attachment; filename="saeed-wallpaper-'+id+'.jpg"','Content-Length':String(metadata.size),'ETag':'"'+metadata.sha256+'"','Cache-Control':'public, max-age=3600'}});
  }catch{return json(502,{error:'wallpaper_download_unavailable'});}
 }
