@@ -34,5 +34,15 @@
       "binding": "SAEED_MEDIA",
       "id": "34d591d1a4714a88a09f7dc54e716580"
     }
+  ],
+  "routes": [
+    {
+      "pattern": "saeedbinayidh.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.saeedbinayidh.com",
+      "custom_domain": true
+    }
   ]
 }
