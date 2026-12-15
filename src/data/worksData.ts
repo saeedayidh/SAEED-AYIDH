@@ -111,7 +111,7 @@ export const odysseysWork={
   categoryDetails:'حسابات الألعاب · عروض البيع والشراء · الوساطة الرقمية',
   categoryDetailsEn:'Gaming accounts · Buy and sell listings · Digital marketplace',
   logoUrl:'https://odysseys.trade/brand/icon-180.png',
-  bannerUrl:'https://odysseys.trade/brand/logo.png',
+  bannerUrl:'/assets/odysseys-sponsorship-banner.webp',
   features:['عرض حسابات الألعاب','تصفح العروض','إتمام عمليات الشراء عبر المنصة'],
   featuresEn:['Gaming account listings','Browse offers','Purchase through the platform'],
   accounts:[] as {platform:string;url:string}[],
