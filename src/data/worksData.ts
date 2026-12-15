@@ -74,4 +74,48 @@ export const ardrNaosWork={
   ] as {platform:string;url:string}[]
 };
 
-export const featuredWorks=[ardrServiceWork,ardrNaosWork];
+export const atharWork={
+  id:'athar',
+  slug:'athar',
+  title:'أثر | ATHAR',
+  titleAr:'أثر',
+  shortDescription:'موقع للقصص التي تلامس الفكر والقلب، يجمع حكايات الغموض والجريمة والرعب والتاريخ والقصص الإنسانية.',
+  shortDescriptionEn:'A storytelling website exploring mystery, crime, horror, history and human experiences.',
+  description:'أثر مساحة للقصص التي تلامس الفكر والقلب. يقدم الموقع هوية أثر ومجالات المحتوى، ويتيح للزوار استكشاف عالمه القصصي والتعرف على حكايات الغموض والجريمة والرعب والتاريخ والقصص الإنسانية.',
+  descriptionEn:'ATHAR is a space for stories that touch the mind and heart. The website introduces its identity and content categories, allowing visitors to discover mystery, crime, horror, history and human stories.',
+  previewUrl:'https://athar.saeedbinayidh1.workers.dev/',
+  category:'موقع قصص ومحتوى',
+  categoryEn:'Stories & Content Website',
+  categoryDetails:'الغموض · الجريمة · الرعب · التاريخ · القصص الإنسانية',
+  categoryDetailsEn:'Mystery · Crime · Horror · History · Human stories',
+  logoUrl:'https://athar.saeedbinayidh1.workers.dev/assets/logo.webp',
+  bannerUrl:'https://athar.saeedbinayidh1.workers.dev/assets/banner.webp',
+  features:['عرض هوية أثر','التعريف بمجالات المحتوى والقصص'],
+  featuresEn:['ATHAR brand presentation','Introduction to story and content categories'],
+  accounts:[] as {platform:string;url:string}[],
+  channels:[] as {platform:string;url:string}[]
+};
+
+export const odysseysWork={
+  id:'odysseys',
+  slug:'odysseys',
+  title:'أوديسي | Odysseys',
+  titleAr:'أوديسي',
+  shortDescription:'منصة وساطة رقمية لبيع وشراء حسابات الألعاب، تتيح عرض الحسابات وتصفح العروض وإتمام عمليات الشراء.',
+  shortDescriptionEn:'A digital marketplace for listing, browsing and buying gaming accounts.',
+  description:'أوديسي منصة وساطة لبيع وشراء حسابات الألعاب. تجمع المنصة العروض في مكان واحد وتتيح للمستخدمين عرض حساباتهم وتصفح الحسابات المتاحة وإتمام عمليات الشراء وفق شروط المنصة.',
+  descriptionEn:'Odysseys is a marketplace for buying and selling gaming accounts. It brings listings together and lets users list accounts, browse available offers and complete purchases subject to the platform terms.',
+  previewUrl:'https://odysseys.trade/',
+  category:'منصة وساطة إلكترونية',
+  categoryEn:'Digital Marketplace',
+  categoryDetails:'حسابات الألعاب · عروض البيع والشراء · الوساطة الرقمية',
+  categoryDetailsEn:'Gaming accounts · Buy and sell listings · Digital marketplace',
+  logoUrl:'https://odysseys.trade/brand/icon-180.png',
+  bannerUrl:'https://odysseys.trade/brand/logo.png',
+  features:['عرض حسابات الألعاب','تصفح العروض','إتمام عمليات الشراء عبر المنصة'],
+  featuresEn:['Gaming account listings','Browse offers','Purchase through the platform'],
+  accounts:[] as {platform:string;url:string}[],
+  channels:[] as {platform:string;url:string}[]
+};
+
+export const featuredWorks=[ardrServiceWork,ardrNaosWork,atharWork,odysseysWork];
