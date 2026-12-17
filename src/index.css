@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Cairo;
+  src: url("/assets/optimized/cairo.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --color-primary: #D51F2B;

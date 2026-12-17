@@ -1,13 +1,51 @@
-import{AdsPage}from'./pages/AdsPage';
-import{AdDetailPage}from'./pages/AdDetailPage';
-import{SaeedWallpapersPage}from'./pages/SaeedWallpapersPage';
+
+
+
 import {PageScrollManager} from './components/PageScrollManager';
 import {useLanguage} from './context/LanguageContext';
-import{CreatorToolPage}from'./pages/CreatorToolPage';import{ResourceLibraryPage}from'./pages/ResourceLibraryPage';
-import{EventsPage}from'./pages/EventsPage';import{EventDetailPage}from'./pages/EventDetailPage';
-import{ImagePromptsPage}from'./pages/ImagePromptsPage';
-import{SmartLinkPage}from'./pages/SmartLinkPage';import{SmartLinkProfilePage}from'./pages/SmartLinkProfilePage';
-import React,{useEffect,useLayoutEffect,lazy,Suspense}from'react';import{BrowserRouter as Router,Routes,Route,Link,useLocation}from'react-router-dom';import{CMSProvider}from'./context/CMSContext';import{LanguageProvider}from'./context/LanguageContext';import{Navbar}from'./components/Navbar';import{Footer}from'./components/Footer';import{SiteSEO}from'./components/SiteSEO';import{CustomDesignRuntime}from'./components/CustomDesignRuntime';import{SiteTranslationRuntime}from'./components/SiteTranslationRuntime';import{LanguageDirectionRuntime}from'./components/LanguageDirectionRuntime';import{HomePage}from'./pages/HomePage';import{AboutPage}from'./pages/AboutPage';import{ServicesPage}from'./pages/ServicesPage';import{ServiceDetailPage}from'./pages/ServiceDetailPage';import{ProductDetailPage}from'./pages/ProductDetailPage';import{NewsPage}from'./pages/NewsPage';import{NewsDetailPage}from'./pages/NewsDetailPage';import{BlogPage}from'./pages/BlogPage';import{BlogDetailPage}from'./pages/BlogDetailPage';import{WorksPage}from'./pages/WorksPage';import{WorkDetailPage}from'./pages/WorkDetailPage';import{CenterHelpPage}from'./pages/CenterHelpPage';import{ResourcesPage}from'./pages/ResourcesPage';import{WatchFacesPage}from'./pages/WatchFacesPage';import{FeaturedFiltersPage}from'./pages/FeaturedFiltersPage';import{ToolDetailPage}from'./pages/ToolDetailPage';import{ContentFieldDetailPage}from'./pages/ContentFieldDetailPage';import{ContactPage}from'./pages/ContactPage';import{EmailsPage}from'./pages/EmailsPage';import{SaeedMapPage}from'./pages/SaeedMapPage';import{SuggestionPage}from'./pages/SuggestionPage';import{ComplaintPage}from'./pages/ComplaintPage';import{PrivacyPage}from'./pages/PrivacyPage';import{TermsPage}from'./pages/TermsPage';import{SaeedPlatformPage}from'./pages/SaeedPlatformPage';import{FavoritesPage}from'./pages/FavoritesPage';import{NotificationsPage}from'./pages/NotificationsPage';import{ExploreDetailPage}from'./pages/ExploreDetailPage';import{SaeedItemDetailPage}from'./pages/SaeedItemDetailPage';import{CMSPage}from'./pages/CMSPage';
+
+
+
+import{SmartLinkProfilePage}from'./pages/SmartLinkProfilePage';
+import React,{useEffect,useLayoutEffect,lazy,Suspense}from'react';import{BrowserRouter as Router,Routes,Route,Link,useLocation}from'react-router-dom';import{CMSProvider}from'./context/CMSContext';import{LanguageProvider}from'./context/LanguageContext';import{Navbar}from'./components/Navbar';import{Footer}from'./components/Footer';import{SiteSEO}from'./components/SiteSEO';import{CustomDesignRuntime}from'./components/CustomDesignRuntime';import{SiteTranslationRuntime}from'./components/SiteTranslationRuntime';import{LanguageDirectionRuntime}from'./components/LanguageDirectionRuntime';import{HomePage}from'./pages/HomePage';
+const AdsPage=lazy(()=>import('./pages/AdsPage').then(module=>({default:module.AdsPage})));
+const AdDetailPage=lazy(()=>import('./pages/AdDetailPage').then(module=>({default:module.AdDetailPage})));
+const SaeedWallpapersPage=lazy(()=>import('./pages/SaeedWallpapersPage').then(module=>({default:module.SaeedWallpapersPage})));
+const CreatorToolPage=lazy(()=>import('./pages/CreatorToolPage').then(module=>({default:module.CreatorToolPage})));
+const ResourceLibraryPage=lazy(()=>import('./pages/ResourceLibraryPage').then(module=>({default:module.ResourceLibraryPage})));
+const EventsPage=lazy(()=>import('./pages/EventsPage').then(module=>({default:module.EventsPage})));
+const EventDetailPage=lazy(()=>import('./pages/EventDetailPage').then(module=>({default:module.EventDetailPage})));
+const ImagePromptsPage=lazy(()=>import('./pages/ImagePromptsPage').then(module=>({default:module.ImagePromptsPage})));
+const SmartLinkPage=lazy(()=>import('./pages/SmartLinkPage').then(module=>({default:module.SmartLinkPage})));
+const AboutPage=lazy(()=>import('./pages/AboutPage').then(module=>({default:module.AboutPage})));
+const ServicesPage=lazy(()=>import('./pages/ServicesPage').then(module=>({default:module.ServicesPage})));
+const ServiceDetailPage=lazy(()=>import('./pages/ServiceDetailPage').then(module=>({default:module.ServiceDetailPage})));
+const ProductDetailPage=lazy(()=>import('./pages/ProductDetailPage').then(module=>({default:module.ProductDetailPage})));
+const NewsPage=lazy(()=>import('./pages/NewsPage').then(module=>({default:module.NewsPage})));
+const NewsDetailPage=lazy(()=>import('./pages/NewsDetailPage').then(module=>({default:module.NewsDetailPage})));
+const BlogPage=lazy(()=>import('./pages/BlogPage').then(module=>({default:module.BlogPage})));
+const BlogDetailPage=lazy(()=>import('./pages/BlogDetailPage').then(module=>({default:module.BlogDetailPage})));
+const WorksPage=lazy(()=>import('./pages/WorksPage').then(module=>({default:module.WorksPage})));
+const WorkDetailPage=lazy(()=>import('./pages/WorkDetailPage').then(module=>({default:module.WorkDetailPage})));
+const CenterHelpPage=lazy(()=>import('./pages/CenterHelpPage').then(module=>({default:module.CenterHelpPage})));
+const ResourcesPage=lazy(()=>import('./pages/ResourcesPage').then(module=>({default:module.ResourcesPage})));
+const WatchFacesPage=lazy(()=>import('./pages/WatchFacesPage').then(module=>({default:module.WatchFacesPage})));
+const FeaturedFiltersPage=lazy(()=>import('./pages/FeaturedFiltersPage').then(module=>({default:module.FeaturedFiltersPage})));
+const ToolDetailPage=lazy(()=>import('./pages/ToolDetailPage').then(module=>({default:module.ToolDetailPage})));
+const ContentFieldDetailPage=lazy(()=>import('./pages/ContentFieldDetailPage').then(module=>({default:module.ContentFieldDetailPage})));
+const ContactPage=lazy(()=>import('./pages/ContactPage').then(module=>({default:module.ContactPage})));
+const EmailsPage=lazy(()=>import('./pages/EmailsPage').then(module=>({default:module.EmailsPage})));
+const SaeedMapPage=lazy(()=>import('./pages/SaeedMapPage').then(module=>({default:module.SaeedMapPage})));
+const SuggestionPage=lazy(()=>import('./pages/SuggestionPage').then(module=>({default:module.SuggestionPage})));
+const ComplaintPage=lazy(()=>import('./pages/ComplaintPage').then(module=>({default:module.ComplaintPage})));
+const PrivacyPage=lazy(()=>import('./pages/PrivacyPage').then(module=>({default:module.PrivacyPage})));
+const TermsPage=lazy(()=>import('./pages/TermsPage').then(module=>({default:module.TermsPage})));
+const SaeedPlatformPage=lazy(()=>import('./pages/SaeedPlatformPage').then(module=>({default:module.SaeedPlatformPage})));
+const FavoritesPage=lazy(()=>import('./pages/FavoritesPage').then(module=>({default:module.FavoritesPage})));
+const NotificationsPage=lazy(()=>import('./pages/NotificationsPage').then(module=>({default:module.NotificationsPage})));
+const ExploreDetailPage=lazy(()=>import('./pages/ExploreDetailPage').then(module=>({default:module.ExploreDetailPage})));
+const SaeedItemDetailPage=lazy(()=>import('./pages/SaeedItemDetailPage').then(module=>({default:module.SaeedItemDetailPage})));
+const CMSPage=lazy(()=>import('./pages/CMSPage').then(module=>({default:module.CMSPage})));
 const CMSUploadOptimizer=lazy(()=>import('./components/admin/CMSUploadOptimizer').then(module=>({default:module.CMSUploadOptimizer})));
 const AdminLoginPage=lazy(()=>import('./pages/admin/AdminLoginPage').then(module=>({default:module.AdminLoginPage})));
 const AdminControlCenterV4=lazy(()=>import('./pages/admin/AdminControlCenterV4').then(module=>({default:module.AdminControlCenterV4})));

@@ -1,3 +1,4 @@
+import {displayImage} from '../lib/displayImages';
 import {ResourceCount} from './ResourceCount';
 import {useVisibleAutoplay} from '../hooks/useVisibleAutoplay';
 import{ExtraResourcesSection}from'./ExtraResourcesSection';
@@ -65,7 +66,7 @@ export const ResourcesSection:React.FC=()=>{
      const abs=Math.abs(offset),scale=offset===0?1:abs===1?.82:.68,shift=offset*88;
      return <Link key={w.id} to="/resources/wallpapers" onClick={e=>{if(dragged.current){e.preventDefault();dragged.current=false}}} className="absolute left-1/2 top-1/2 block w-[158px] transition-[transform,opacity] duration-[1100ms] ease-out sm:w-[205px]" style={{zIndex:10-abs,opacity:abs===2?.28:abs===1?.68:1,transform:`translate3d(calc(-50% + ${shift}px),-50%,0) scale(${scale})`}}>
       <div className={`aspect-[9/16] overflow-hidden rounded-[26px] border bg-[#141414] shadow-2xl ${offset===0?'border-[#D51F2B]/45':'border-white/10'}`}>
-       <img src={w.image} alt={w.title} loading="eager" decoding="async" draggable={false} className="h-full w-full object-cover"/>
+       <img src={displayImage(w.image)} alt={w.title} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover"/>
       </div>
      </Link>
     })}

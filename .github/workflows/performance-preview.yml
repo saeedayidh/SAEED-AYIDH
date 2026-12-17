@@ -1,0 +1,47 @@
+name: Performance preview build
+on:
+  push:
+    branches: [performance-optimization-v15]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: python -m pip install Pillow "fonttools[woff]" blake3
+      - run: python scripts/prepare-display-images.py
+      - run: npm ci
+      - run: npm run build
+      - run: node --test cloudflare/*.test.mjs
+      - name: Create Cloudflare manifest
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64, json, blake3
+          manifest = {}
+          for path in Path("dist").rglob("*"):
+              if path.is_file():
+                  content = path.read_bytes()
+                  digest = blake3.blake3(base64.b64encode(content) + path.suffix.lstrip(".").encode()).hexdigest()[:32]
+                  manifest["/" + str(path.relative_to("dist"))] = {"hash": digest, "size": len(content)}
+          Path("asset-manifest.json").write_text(json.dumps(manifest))
+          print("Assets:", len(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saeed-performance-preview
+          path: |
+            dist
+            public/assets/optimized
+            src/data/display-images.json
+            asset-manifest.json
+          retention-days: 3

@@ -1,3 +1,4 @@
+import {displayImage} from '../lib/displayImages';
 import {useVisibleAutoplay} from '../hooks/useVisibleAutoplay';
 import React, { useEffect, useRef, useState } from 'react';
 import type { WatchFaceItem } from '../data/watchFacesData';
@@ -46,7 +47,7 @@ export function WatchFaceCarousel({ faces, isArabic, onSelect, initialId }: Prop
           className="absolute left-1/2 top-1/2 w-[180px] transition-[transform,opacity] duration-[1100ms] ease-out sm:w-[245px]"
           style={{ zIndex: 10 - distance, opacity: distance === 2 ? .3 : distance === 1 ? .72 : 1,
             transform: `translate3d(calc(-50% + ${offset * 87}px),-50%,0) scale(${distance === 0 ? 1 : distance === 1 ? .78 : .61})` }}>
-          <img src={face.image} alt={isArabic ? face.title : face.englishTitle} draggable={false}
+          <img decoding="async" loading="lazy" src={displayImage(face.image)} alt={isArabic ? face.title : face.englishTitle} draggable={false}
             className={`aspect-square w-full rounded-[27%] shadow-2xl ring-1 ${distance === 0 ? 'ring-[#D51F2B]/65' : 'ring-white/10'}`}/>
         </button>;
       })}

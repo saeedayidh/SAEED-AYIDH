@@ -1,3 +1,4 @@
+import {displayImage} from '../lib/displayImages';
 import React,{useCallback,useEffect,useMemo,useRef,useState}from'react';
 import{Link}from'react-router-dom';
 import{Search,ChevronLeft}from'lucide-react';
@@ -51,7 +52,7 @@ const WallpaperCollection=({device='mobile'}:{device?:'mobile'|'desktop'})=>{con
      const abs=Math.abs(offset),scale=offset===0?1:abs===1?.82:.68,shift=offset*(desktop?125:88);
      return <Link key={w.id} to={url} onClick={e=>{if(dragged.current){e.preventDefault();dragged.current=false}}} className={`absolute left-1/2 top-1/2 block transition-[transform,opacity] duration-[1100ms] ease-out ${desktop?'w-[260px] sm:w-[420px]':'w-[158px] sm:w-[205px]'}`} style={{zIndex:10-abs,opacity:abs===2?.28:abs===1?.68:1,transform:`translate3d(calc(-50% + ${shift}px),-50%,0) scale(${scale})`}}>
       <div className={`${desktop?'aspect-video':'aspect-[9/16]'} overflow-hidden rounded-[26px] border bg-[#141414] shadow-2xl ${offset===0?'border-[#D51F2B]/45':'border-white/10'}`}>
-       <img src={w.image} alt={w.title} loading="eager" decoding="async" draggable={false} className="h-full w-full object-cover"/>
+       <img src={displayImage(w.image)} alt={w.title} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover"/>
       </div>
      </Link>
     })}
