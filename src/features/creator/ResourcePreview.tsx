@@ -6,12 +6,12 @@ import{brandResources}from'./brandResources';
 function TemplateThumbnail({item,isArabic}:{item:ResourceItem;isArabic:boolean}){
  const box=useRef<HTMLDivElement>(null),[width,setWidth]=useState(320);useEffect(()=>{const observer=new ResizeObserver(([entry])=>setWidth(entry.contentRect.width));if(box.current)observer.observe(box.current);return()=>observer.disconnect()},[]);
  const v={...templateDefaults(item.type||'profile-templates',isArabic),name:isArabic?'اسمك هنا':'Your Name',color:item.colors[1]};
- return <div ref={box} className="pointer-events-none relative aspect-[4/3] overflow-hidden bg-[#dedee2]"><iframe tabIndex={-1} aria-hidden="true" title={isArabic?'تصميم القالب':'Template design'} srcDoc={templateHtml(item.type||'profile-templates',item.variant,v,isArabic)} sandbox="" style={{width:800,height:1100,transform:`scale(${width/800})`,transformOrigin:'top left',position:'absolute',left:0,top:0,border:0}}/></div>;
+ return <div ref={box} className="pointer-events-none relative aspect-[4/3] overflow-hidden bg-[#dedee2]"><iframe loading="lazy" tabIndex={-1} aria-hidden="true" title={isArabic?'تصميم القالب':'Template design'} srcDoc={templateHtml(item.type||'profile-templates',item.variant,v,isArabic)} sandbox="" style={{width:800,height:1100,transform:`scale(${width/800})`,transformOrigin:'top left',position:'absolute',left:0,top:0,border:0}}/></div>;
 }
 export function ResourcePreview({item,isArabic,text,color,playable=false}:{item:ResourceItem;isArabic:boolean;text?:string;color?:string;playable?:boolean}){
  const name=isArabic?item.ar:item.en;
  if(item.kind==='template')return <TemplateThumbnail item={item} isArabic={isArabic}/>;
- if(item.kind==='wallpaper'||item.kind==='avatar')return <img loading="lazy" draggable={false} src={item.preview||item.image} alt={name} className="aspect-[4/3] w-full object-cover"/>;
+ if(item.kind==='wallpaper'||item.kind==='avatar')return <img decoding="async" loading="lazy" draggable={false} src={item.preview||item.image} alt={name} className="aspect-[4/3] w-full object-cover"/>;
  if(item.kind==='sizes'){
  const brand=brandResources.find(x=>x.brand===item.id.split('-')[0]),ratio=(item.width||1)/(item.height||1),frameWidth=Math.min(150,90*ratio),frameHeight=frameWidth/ratio;
  return <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-2 overflow-hidden bg-[#111] p-4">

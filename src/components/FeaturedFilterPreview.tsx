@@ -27,7 +27,7 @@ export function FeaturedFilterPreview({ item, isArabic, compact = false }: { ite
     setPosition(Math.max(0, Math.min(100, (clientX - box.left) / box.width * 100)));
   };
   const media = (after: boolean) => item.kind === 'photo'
-    ? <img src={item.preview} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover" style={after ? { filter: filterCss(item) } : undefined}/>
+    ? <img decoding="async" src={item.preview} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover" style={after ? { filter: filterCss(item) } : undefined}/>
     : <video ref={after ? edited : original} src={item.preview} poster="/assets/filter-preview.jpg" muted loop playsInline preload="metadata" aria-hidden="true" className="h-full w-full object-cover" style={after ? { filter: filterCss(item) } : undefined}
         onTimeUpdate={!after ? () => { if (edited.current && original.current && Math.abs(edited.current.currentTime - original.current.currentTime) > .15) edited.current.currentTime = original.current.currentTime; } : undefined}/>;
   return <div ref={root} className={`relative isolate w-full overflow-hidden bg-[#1b1b1b] ${compact ? 'aspect-[4/3]' : 'aspect-[16/10]'}`}

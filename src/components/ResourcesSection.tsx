@@ -25,7 +25,6 @@ export const ResourcesSection:React.FC=()=>{
  const[animKey,setAnimKey]=useState(0);
  const dragged=useRef(false);
  const featured=useMemo(()=>wallpapers.filter(x=>!q.trim()||x.title.includes(q.trim())||x.category.includes(q.trim())).slice(0,12),[q]);
- useEffect(()=>{wallpapers.slice(0,12).forEach(w=>{const img=new Image();img.src=w.image})},[]);
  const move=useCallback((dir:'next'|'prev')=>{
   if(featured.length<2)return;
   setDirection(dir);setAnimKey(k=>k+1);

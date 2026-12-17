@@ -13,7 +13,6 @@ const WallpaperCollection=({device='mobile'}:{device?:'mobile'|'desktop'})=>{con
  const[animKey,setAnimKey]=useState(0);
  const dragged=useRef(false);
  const featured=useMemo(()=>source.filter(x=>!q.trim()||x.title.includes(q.trim())).slice(0,12),[q,source]);
- useEffect(()=>{source.slice(0,12).forEach(w=>{const img=new Image();img.src=w.image})},[source]);
  const move=useCallback((dir:'next'|'prev')=>{
   if(featured.length<2)return;
   setDirection(dir);setAnimKey(k=>k+1);
