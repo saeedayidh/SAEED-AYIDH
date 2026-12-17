@@ -1,3 +1,4 @@
+import { withSEO } from './seo-edge.mjs';
 import { PUBLIC_FIELD_SET } from './public-cms.mjs';
 import { readLink, validPath } from './public-links.mjs';
 import { writeLink, imageType } from './smart-writes.mjs';
@@ -32,7 +33,7 @@ async function media(request,env,pathname) {
   if (!valid || b.length>8*1024*1024) return json(404,{error:'invalid_image'});
   return new Response(request.method==='HEAD'?null:bytes,{headers:{...security,'Content-Type':png?'image/png':name.endsWith('.webp')?'image/webp':'image/jpeg','Cache-Control':'public, max-age=3600','Content-Length':String(bytes.byteLength)}});
 }
-export default {
+const originalWorker = {
   async fetch(request, env) {
     const url = new URL(request.url);
     const pathname = url.pathname;
@@ -90,3 +91,4 @@ export default {
     }
   }
 };
+export default withSEO(originalWorker);
