@@ -17,8 +17,8 @@ export function SmartToolsSection() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <p className="mb-2 text-center text-xs font-bold text-[#D51F2B]">{isArabic ? 'أدوات عملية لك' : 'Useful tools for you'}</p>
       <h2 className="mb-9 text-center text-3xl font-black text-white sm:text-5xl">{isArabic ? 'أدوات سعيد' : 'Saeed Tools'}</h2>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" role="group" aria-label={isArabic?'أقسام أدوات سعيد':'Saeed tool categories'}>
-        {categories.map(tool=><button key={tool.id} type="button" aria-expanded={selected===tool.id} aria-controls="tool-category-content" onClick={()=>activate(tool.id)} className={`min-h-12 rounded-xl border px-3 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===tool.id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}>{isArabic?tool.ar:tool.en}</button>)}
+      <div className="grid grid-cols-6 auto-rows-fr gap-2" role="group" aria-label={isArabic?'أقسام أدوات سعيد':'Saeed tool categories'}>
+        {categories.map((tool,index)=><button key={tool.id} type="button" aria-expanded={selected===tool.id} aria-controls="tool-category-content" onClick={()=>activate(tool.id)} className={`${index<3?'col-span-2':'col-span-3'} min-h-12 min-w-0 rounded-xl border px-1.5 py-3 text-xs font-bold leading-tight transition-colors sm:px-3 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===tool.id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}>{isArabic?tool.ar:tool.en}</button>)}
       </div>
       <div id="tool-category-content" hidden={!selected} className="mx-auto mt-7 max-w-3xl">
         {selected&&<div className="grid gap-5">

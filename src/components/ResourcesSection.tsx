@@ -66,8 +66,8 @@ export const ResourcesSection:React.FC=()=>{
     <p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic?'موارد مختارة لك':'Resources selected for you'}</p>
     <h2 className="text-3xl font-black text-white sm:text-5xl">{isArabic?'موارد سعيد':'Saeed Resources'}</h2>
    </div>
-   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" role="group" aria-label={isArabic?'أقسام موارد سعيد':'Saeed resource categories'}>
-    {resourceCategories.map(([id,ar,en])=><button key={id} type="button" aria-expanded={selected===id} aria-controls="resource-category-content" onClick={()=>{setSelected(current=>current===id?null:id);setQ('');setWatchQ('');setFilterQ('');setActive(0)}} className={`min-h-12 rounded-xl border px-3 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}>{isArabic?ar:en}</button>)}
+   <div className="grid grid-cols-3 auto-rows-fr gap-2" role="group" aria-label={isArabic?'أقسام موارد سعيد':'Saeed resource categories'}>
+    {resourceCategories.map(([id,ar,en])=><button key={id} type="button" aria-expanded={selected===id} aria-controls="resource-category-content" onClick={()=>{setSelected(current=>current===id?null:id);setQ('');setWatchQ('');setFilterQ('');setActive(0)}} className={`min-h-12 min-w-0 rounded-xl border px-1.5 py-3 text-xs font-bold leading-tight transition-colors sm:px-3 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}>{isArabic?ar:en}</button>)}
    </div>
    <div id="resource-category-content" hidden={!selected} className="mt-7 text-start [&>div:first-child]:mt-0 [&>div:first-child]:border-0 [&>div:first-child]:pt-0">
    {selected==='mobile-wallpapers'&&<>
