@@ -1,6 +1,7 @@
+import { SearchIcon as Search } from '../components/SiteIcons';
 import { ResourceBackButton } from '../components/ResourceBackButton';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Download, Search, X, ChevronLeft, ChevronRight, SlidersHorizontal, ChevronDown } from 'lucide-react';
+import { Download, X, ChevronLeft, ChevronRight, SlidersHorizontal, ChevronDown } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { FavoriteButton } from '../components/FavoriteButton';
 import { ShareButton } from '../components/ShareButton';

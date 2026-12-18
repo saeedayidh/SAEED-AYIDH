@@ -1,6 +1,7 @@
+import { SearchIcon as Search } from '../components/SiteIcons';
 import React,{useState}from'react';
 import{Link,useParams}from'react-router-dom';
-import{Search,Download,X,ArrowRight}from'lucide-react';
+import { Download, X, ArrowRight } from 'lucide-react';
 import{useLanguage}from'../context/LanguageContext';
 import{saeedMobileWallpapers,saeedDesktopWallpapers}from'../data/saeedWallpapers';
 import{FavoriteButton}from'../components/FavoriteButton';

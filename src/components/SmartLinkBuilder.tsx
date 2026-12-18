@@ -1,5 +1,6 @@
+import { SmartLinkIcon as Link2 } from './SiteIcons';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Copy, ExternalLink, Link2, LoaderCircle, Plus, Sparkles, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, LoaderCircle, Plus, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { smartLinkPlatforms, smartAccountUrl, type SmartLinkProfile, defaultSmartTheme } from '../lib/smartLinks';
 import { SmartLinkProfileCard, SmartPlatformIcon } from './SmartLinkProfileCard';

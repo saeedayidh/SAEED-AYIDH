@@ -1,4 +1,5 @@
-import { Lightbulb, AlertTriangle, ArrowRight } from 'lucide-react';
+import { TicketIcon as Lightbulb, MessageIcon as AlertTriangle } from './SiteIcons';
+import { ArrowRight } from 'lucide-react';
 import { useCMS } from '../context/CMSContext';
 import { useLanguage } from '../context/LanguageContext';
 import { FeedbackForm } from './FeedbackForm';

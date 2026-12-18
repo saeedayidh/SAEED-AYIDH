@@ -1,6 +1,7 @@
+import { SearchIcon as Search } from '../components/SiteIcons';
 import React,{useEffect,useMemo,useRef,useState}from'react';
 import{Link}from'react-router-dom';
-import{Search,Plus,Minus,Maximize2,RotateCcw,ExternalLink,X,ChevronLeft,Map as MapIcon,Layers3,FolderKanban,Globe2,Users,BriefcaseBusiness,BookOpen,MonitorSmartphone,Info,ChevronDown}from'lucide-react';
+import { Plus, Minus, Maximize2, RotateCcw, ExternalLink, X, ChevronLeft, Map as MapIcon, Layers3, FolderKanban, Globe2, Users, BriefcaseBusiness, BookOpen, MonitorSmartphone, Info, ChevronDown } from 'lucide-react';
 import{saeedMapNodes,SaeedMapNode,SaeedMapType}from'../data/saeedMapData';import{getSaeedMapEnglish}from'../data/saeedMapEnglish';import{useLanguage}from'../context/LanguageContext';
 
 type Point={x:number;y:number};

@@ -1,5 +1,6 @@
+import { SendIcon as Send } from './SiteIcons';
 import {displayImage} from '../lib/displayImages';
-import React from'react';import{Link}from'react-router-dom';import{Send}from'lucide-react';import{useCMS}from'../context/CMSContext';
+import React from'react';import{Link}from'react-router-dom';import{useCMS}from'../context/CMSContext';
 const officialBrandIcons:Record<string,string>={
 snapchat:'https://cdn.simpleicons.org/snapchat/D51F2B',
 tiktok:'https://cdn.simpleicons.org/tiktok/D51F2B',

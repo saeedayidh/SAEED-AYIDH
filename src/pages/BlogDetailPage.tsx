@@ -1,3 +1,4 @@
+import { HeartIcon as ThumbsUp, HeartIcon as Bookmark, ShareIcon as Share2 } from '../components/SiteIcons';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { siteData } from '../data/siteData';
@@ -10,17 +11,7 @@ import {
   toggleDislike,
   toggleFavorite
 } from '../utils/engagement';
-import {
-  BookOpen,
-  Calendar,
-  Clock,
-  User,
-  ThumbsUp,
-  ThumbsDown,
-  Bookmark,
-  Share2,
-  Quote
-} from 'lucide-react';
+import { BookOpen, Calendar, Clock, User, ThumbsDown, Quote } from 'lucide-react';
 
 export const BlogDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();

@@ -1,5 +1,6 @@
+import { SendIcon as Send } from './SiteIcons';
 import React from 'react';
-import { Send, Compass } from 'lucide-react';
+import { Compass } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../i18n/translations';
 

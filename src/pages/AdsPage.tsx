@@ -1,7 +1,8 @@
+import { SearchIcon as Search } from '../components/SiteIcons';
 import {AdTypeFilter,matchesAdType,type AdType} from '../components/AdTypeFilter';
 import {useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
-import {ArrowRight,Search} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {useCMS} from '../context/CMSContext';
 import {useLanguage} from '../context/LanguageContext';
 import {getAds} from '../data/adsData';

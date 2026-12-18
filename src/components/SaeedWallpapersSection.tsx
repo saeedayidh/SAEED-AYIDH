@@ -1,7 +1,9 @@
+import { ExploreIcon, ExploreRightIcon } from './SiteIcons';
+import { SearchIcon as Search } from './SiteIcons';
 import {displayImage} from '../lib/displayImages';
 import React,{useCallback,useEffect,useMemo,useRef,useState}from'react';
 import{Link}from'react-router-dom';
-import{Search,ChevronLeft,ChevronRight}from'lucide-react';
+
 import{useLanguage}from'../context/LanguageContext';
 import{useVisibleAutoplay}from'../hooks/useVisibleAutoplay';
 import{saeedMobileWallpapers,saeedDesktopWallpapers}from'../data/saeedWallpapers';
@@ -36,7 +38,7 @@ const WallpaperCollection=({device='mobile'}:{device?:'mobile'|'desktop'})=>{con
      <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-[#111] h-10 px-3 focus-within:border-[#D51F2B]/60 sm:px-4">
       <Search className="h-4 w-4 shrink-0 text-gray-500"/><input aria-label={isArabic?'ابحث عن خلفية':'Search wallpapers'} value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث عن خلفية...':'Search wallpapers...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
      </label>
-     <Link to={url} className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D51F2B]/45 h-10 px-3 text-xs font-bold text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:gap-2 sm:px-4 sm:text-sm"><span>{isArabic?'استكشف الكل':'Explore All'}</span>{isArabic?<ChevronLeft className="h-4 w-4"/>:<ChevronRight className="h-4 w-4"/>}</Link>
+     <Link to={url} className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D51F2B]/45 h-10 px-3 text-xs font-bold text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:gap-2 sm:px-4 sm:text-sm"><span>{isArabic?'استكشف الكل':'Explore All'}</span>{isArabic?<ExploreIcon className="h-4 w-4"/>:<ExploreRightIcon className="h-4 w-4"/>}</Link>
     </div>
    </div>
    {cards.length?<div ref={autoplay} className={`relative mx-auto w-full touch-pan-y select-none overflow-hidden ${desktop?'h-[240px] max-w-[900px] sm:h-[330px]':'h-[330px] max-w-[650px] sm:h-[410px]'}`}

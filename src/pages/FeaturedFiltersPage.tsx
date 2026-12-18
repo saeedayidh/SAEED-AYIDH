@@ -1,6 +1,7 @@
+import { SearchIcon as Search } from '../components/SiteIcons';
 import { ResourceBackButton } from '../components/ResourceBackButton';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Download, Search, SlidersHorizontal } from 'lucide-react';
+import { Download, SlidersHorizontal } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { featuredFilters, downloadFilter, type FeaturedFilter } from '../data/featuredFiltersData';

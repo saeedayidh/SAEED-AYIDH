@@ -1,5 +1,6 @@
+import { SendIcon as Send } from './SiteIcons';
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Paperclip, Send, X } from 'lucide-react';
+import { CheckCircle2, Paperclip, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useCMS } from '../context/CMSContext';
 // Temporarily hidden at the owner's request; preserve attachment support for reactivation.

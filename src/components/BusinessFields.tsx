@@ -1,5 +1,6 @@
+import { CameraIcon as Camera, CheckerIcon as Code, CPUIcon as Cpu, BlocksIcon as Briefcase, ChartIcon as TrendingUp } from './SiteIcons';
 import React from 'react';
-import { Camera, Code, Cpu, Briefcase, TrendingUp, Layers } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../i18n/translations';
 

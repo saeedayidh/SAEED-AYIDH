@@ -1,5 +1,7 @@
+import { ExploreIcon, ExploreRightIcon } from '../components/SiteIcons';
+import { HeartIcon as Heart } from '../components/SiteIcons';
 import React,{useEffect,useMemo,useState}from'react';
-import{ArrowLeft,ArrowRight,Heart,Home}from'lucide-react';
+import { Home } from 'lucide-react';
 import{Link,useNavigate}from'react-router-dom';
 import{FavoriteItem,getFavorites}from'../lib/siteInteractions';
 import{FavoriteButton}from'../components/FavoriteButton';
@@ -32,7 +34,7 @@ export const FavoritesPage:React.FC=()=>{
   const[items,setItems]=useState<FavoriteItem[]>(()=>getFavorites());
   const nav=useNavigate();
   const{isArabic}=useLanguage();
-  const Arrow=isArabic?ArrowLeft:ArrowRight;
+  const Arrow=isArabic?ExploreIcon:ExploreRightIcon;
   useEffect(()=>{const h=()=>setItems(getFavorites());window.addEventListener('sba-favorites-changed',h as EventListener);return()=>window.removeEventListener('sba-favorites-changed',h as EventListener)},[]);
   const groups=useMemo<FavoriteGroup[]>(()=>groupMeta.map(g=>({...g,items:items.filter(x=>groupKey(x)===g.key)})).filter(g=>g.items.length>0),[items]);
   const go=(u:string)=>{if(u.startsWith('/#')){nav('/');setTimeout(()=>document.getElementById(u.slice(2))?.scrollIntoView({behavior:'smooth'}),150)}else nav(u)};

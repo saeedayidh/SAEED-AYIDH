@@ -1,5 +1,6 @@
+import { MessageIcon as AlertTriangle, TicketIcon as Lightbulb } from './SiteIcons';
 import React from 'react';
-import { AlertTriangle, Lightbulb } from 'lucide-react';
+
 import { Language } from '../types';
 import { translations } from '../i18n/translations';
 

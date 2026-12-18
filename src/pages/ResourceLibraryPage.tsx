@@ -1,4 +1,5 @@
-import {Search,SlidersHorizontal,ChevronDown} from 'lucide-react';
+import { SearchIcon as Search } from '../components/SiteIcons';
+import { SlidersHorizontal, ChevronDown } from 'lucide-react';
 import React,{useEffect,useMemo,useRef,useState}from'react';
 import{useLocation,useParams}from'react-router-dom';
 import{useLanguage}from'../context/LanguageContext';

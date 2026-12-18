@@ -1,5 +1,6 @@
+import { PaperIcon as PenTool, UsersIcon as Headphones } from './SiteIcons';
 import React from 'react';
-import { PenTool, Headphones, ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../i18n/translations';
 

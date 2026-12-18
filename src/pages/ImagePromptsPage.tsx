@@ -1,7 +1,8 @@
+import { SearchIcon as Search } from '../components/SiteIcons';
 import { ResourceBackButton } from '../components/ResourceBackButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ChevronDown, Search, SlidersHorizontal, ArrowDownWideNarrow } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal, ArrowDownWideNarrow } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { imagePrompts, selectImagePrompts, promptPlatforms, promptCategories, type PromptPlatform } from '../data/imagePromptsData';
 import { ImagePromptCarousel } from '../components/ImagePromptCarousel';

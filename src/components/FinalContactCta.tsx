@@ -1,6 +1,7 @@
+import { SendIcon as Send } from './SiteIcons';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Send } from 'lucide-react';
+
 import { useCMS } from '../context/CMSContext';
 
 export const FinalContactCta: React.FC = () => {
