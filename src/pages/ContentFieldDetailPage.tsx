@@ -79,7 +79,8 @@ export const ContentFieldDetailPage: React.FC = () => {
   const isMusic=field.id==='sheylat'||slug==='poems';
   const isVlogs=field.id==='vlogs'||slug==='vlogs';
   const isStories=field.id==='stories'||slug==='stories';
-  const isSpecialField=isMusic||isVlogs||isStories;
+  const isGamingChannel=['gaming','saeed-rin','saeed-dread','saeed-live'].includes(field.id);
+  const isSpecialField=isMusic||isVlogs||isStories||isGamingChannel;
   const tr = (value:any, explicit?:any) => {
     if (isArabic || typeof value !== 'string') return value;
     return (typeof explicit === 'string' && explicit.trim()) ? explicit : (publicEnglish[value] || value);
@@ -116,7 +117,7 @@ export const ContentFieldDetailPage: React.FC = () => {
               <div className="flex items-center gap-2"><FavoriteButton id={`content-${field.id}`} title={title} url={`/content/${slug||field.id}`} type={isArabic?'مجال':'Field'}/><ShareButton title={title} url={`/content/${slug||field.id}`}/></div>
             </div>
             <div className={isSpecialField?'w-full':'w-full lg:w-[35%] flex justify-center'}>
-              <img src={heroImage} alt={title} className={isSpecialField?'block w-full rounded-2xl border border-white/10 shadow-2xl object-cover':'w-full max-w-[320px] h-auto rounded-2xl border border-white/10 shadow-2xl object-cover'} />
+              <img src={heroImage} alt={title} className={isGamingChannel?`block w-full max-h-[380px] rounded-2xl border border-white/10 shadow-2xl object-contain ${field.id==='saeed-rin'?'bg-[#222916]':'bg-[#080808]'}`:isSpecialField?'block w-full rounded-2xl border border-white/10 shadow-2xl object-cover':'w-full max-w-[320px] h-auto rounded-2xl border border-white/10 shadow-2xl object-cover'} />
             </div>
           </div>
         </div>
@@ -197,7 +198,7 @@ export const ContentFieldDetailPage: React.FC = () => {
                   </div>
                 </div>
               </>
-            ) : isVlogs ? null : (
+            ) : (isVlogs||isGamingChannel) ? null : (
               <>
                 {field.featuredItems && field.featuredItems.length > 0 && (
                   <div className="p-6 rounded-2xl bg-[#121212] border border-white/10 space-y-4">
@@ -266,6 +267,13 @@ export const ContentFieldDetailPage: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {vlogsChannels.map(item=><MusicSocialLink key={item.id} item={item} label={item.platform}/>)}
                 </div>
+              </div>
+            </div>
+          ) : isGamingChannel ? (
+            <div className="p-6 rounded-2xl bg-[#121212] border border-white/10 space-y-5 text-start">
+              <h3 className="text-center text-xl font-bold text-white border-b border-white/10 pb-4">{isArabic?'قناة '+title:'Channel: '+title}</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(field.socialLinks||[]).map((item:any)=><MusicSocialLink key={item.url} item={{...item,platform:item.platform||'YouTube'}} label={isArabic?'قناة يوتيوب الرسمية':'Official YouTube channel'}/>)}
               </div>
             </div>
           ) : (

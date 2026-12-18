@@ -123,33 +123,99 @@ export const siteData = {
       ]
     },
     {
-      id: 'gaming',
-      slug: 'gaming',
-      title: 'الألعاب والترفيه',
-      description: 'محتوى ألعاب وتجارب وتحديات ومحتوى ترفيهي متعلق بعالم الألعاب والتفاعل الذكي.',
-      intro: 'تغطيات وتجارب لأحدث الألعاب، مع تحديات ممتعة، ومراجعات للأجهزة والتقنيات الترفيهية.',
-      image: '/assets/content_gaming.png',
-      categoryTag: 'ترفيه وتحديات',
-      fullContent: `عالم الألعاب التفاعلية يتطلب دمج بين مهارة اللعب والتواصل مع الجمهور، تقديم مراجعات محايدة للألعاب والأجهزة، وإقامة تحديات ومباريات تفاعلية تبني مجتمعاً شغوفاً بالتقنية والترفيه.`,
-      galleryImages: [
-        '/assets/content_gaming.png',
-        '/assets/tool_watch.png',
-        '/assets/tool_shortcuts.png'
-      ],
-      videos: [
+      "id": "gaming",
+      "slug": "gaming",
+      "title": "سعيد اكسترا",
+      "titleEn": "Saeed Extra",
+      "description": "محتوى ألعاب متنوعة وتجارب وتحديات ترفيهية.",
+      "descriptionEn": "Variety gaming, experiences and entertaining challenges.",
+      "intro": "محتوى ألعاب متنوعة وتجارب وتحديات ترفيهية.",
+      "introEn": "Variety gaming, experiences and entertaining challenges.",
+      "image": "/media/1789518542977-e66f403392bf0266.png",
+      "categoryTag": "ألعاب وتحديات",
+      "categoryTagEn": "Gaming & Challenges",
+      "fullContent": "سعيد اكسترا مساحة للألعاب العامة والمتنوعة، من التجارب الجديدة إلى التحديات واللحظات الممتعة في عالم الألعاب.",
+      "fullContentEn": "Saeed Extra is dedicated to a variety of games, new experiences, challenges and entertaining gaming moments.",
+      "socialLinks": [
         {
-          type: 'youtube',
-          url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-          title: 'تجربة وتحدي أحدث لعبة تقنية'
+          "title": "يوتيوب",
+          "titleEn": "YouTube",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/@saeedextra",
+          "type": "social"
         }
-      ],
-      externalLinks: [
-        { title: 'بث مباشر ومقاطع تيك توك', url: 'https://tiktok.com', type: 'external', badge: 'بث مباشر' }
-      ],
-      featuredItems: [
-        'مراجعة شاشات القيمنق',
-        'تحدي 24 ساعة في الألعاب',
-        'أفضل تجميعات الكمبيوتر'
+      ]
+    },
+    {
+      "id": "saeed-rin",
+      "slug": "saeed-rin",
+      "title": "سعيد رين",
+      "titleEn": "Saeed Rin",
+      "description": "محتوى الألعاب الاستراتيجية والحروب وبناء الممالك.",
+      "descriptionEn": "Strategy games, warfare and kingdom building.",
+      "intro": "محتوى الألعاب الاستراتيجية والحروب وبناء الممالك.",
+      "introEn": "Strategy games, warfare and kingdom building.",
+      "image": "/assets/saeed-rin.webp",
+      "categoryTag": "ألعاب استراتيجية",
+      "categoryTagEn": "Strategy Gaming",
+      "fullContent": "سعيد رين يركز على الألعاب الاستراتيجية، وإدارة الممالك، والتخطيط للمعارك وتطوير الخطط في ألعاب مثل Rise of Kingdoms.",
+      "fullContentEn": "Saeed Rin focuses on strategy games, kingdom management, battle planning and tactics in games such as Rise of Kingdoms.",
+      "socialLinks": [
+        {
+          "title": "يوتيوب",
+          "titleEn": "YouTube",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/@saeedrin",
+          "type": "social"
+        }
+      ]
+    },
+    {
+      "id": "saeed-dread",
+      "slug": "saeed-dread",
+      "title": "سعيد دريد",
+      "titleEn": "Saeed Dread",
+      "description": "محتوى ألعاب الرعب والنجاة والغموض والتجارب المشوقة.",
+      "descriptionEn": "Horror, survival, mystery and suspenseful gaming experiences.",
+      "intro": "محتوى ألعاب الرعب والنجاة والغموض والتجارب المشوقة.",
+      "introEn": "Horror, survival, mystery and suspenseful gaming experiences.",
+      "image": "/assets/saeed-dread.webp",
+      "categoryTag": "ألعاب رعب",
+      "categoryTagEn": "Horror Gaming",
+      "fullContent": "سعيد دريد قناة لألعاب الرعب والنجاة، تستكشف العوالم الغامضة والتجارب التي تبدأ فيها الإثارة بعد الصمت.",
+      "fullContentEn": "Saeed Dread explores horror and survival games, mysterious worlds and suspenseful experiences.",
+      "socialLinks": [
+        {
+          "title": "يوتيوب",
+          "titleEn": "YouTube",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/@saeeddread",
+          "type": "social"
+        }
+      ]
+    },
+    {
+      "id": "saeed-live",
+      "slug": "saeed-live",
+      "title": "سعيد لايف",
+      "titleEn": "Saeed Live",
+      "description": "بثوث مباشرة متنوعة وتجارب وتفاعل مع الجمهور.",
+      "descriptionEn": "Varied live streams, experiences and audience interaction.",
+      "intro": "بثوث مباشرة متنوعة وتجارب وتفاعل مع الجمهور.",
+      "introEn": "Varied live streams, experiences and audience interaction.",
+      "image": "/assets/saeed-live.webp",
+      "categoryTag": "بث مباشر",
+      "categoryTagEn": "Live Streaming",
+      "fullContent": "سعيد لايف مساحة للبثوث المباشرة العامة والتفاعل مع الجمهور ومشاركة التجارب واللحظات بشكل مباشر.",
+      "fullContentEn": "Saeed Live is a place for general live streams, audience interaction and shared experiences.",
+      "socialLinks": [
+        {
+          "title": "يوتيوب",
+          "titleEn": "YouTube",
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/@LIVE-SBA",
+          "type": "social"
+        }
       ]
     }
   ] as ContentFieldItem[],
