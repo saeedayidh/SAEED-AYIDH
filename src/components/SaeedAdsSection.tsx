@@ -28,8 +28,8 @@ export function SaeedAdsSection(){
  <div className="mb-7">
  <AdTypeFilter bar value={adType} onChange={setAdType}/>
  <div className="flex w-full items-stretch gap-2 sm:gap-3">
- <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-[#111] px-3 focus-within:border-[#D51F2B]/60 sm:px-4">
- <Search className="h-4 w-4 shrink-0 text-gray-500"/><span className="sr-only">{isArabic?'البحث في سعيد ادز':'Search Saeed Ads'}</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={isArabic?'ابحث عن متجر أو شركة...':'Search stores or companies...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
+ <label className="sba-section-search flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-[#111] px-3 focus-within:border-[#D51F2B]/60 sm:px-4">
+ <Search className="h-5 w-5 shrink-0 text-gray-400"/><span className="sr-only">{isArabic?'البحث في سعيد ادز':'Search Saeed Ads'}</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={isArabic?'ابحث عن متجر أو شركة...':'Search stores or companies...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
  </label>
  <Link to={`/ads${params.size?'?'+params.toString():''}`} className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D51F2B]/45 px-3 text-xs font-bold text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:gap-2 sm:px-4 sm:text-sm"><span>{isArabic?'استكشف الكل':'Explore All'}</span>{isArabic?<ExploreIcon className="h-4 w-4"/>:<ExploreRightIcon className="h-4 w-4"/>}</Link>
  </div></div>

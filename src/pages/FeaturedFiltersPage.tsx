@@ -44,8 +44,8 @@ export const FeaturedFiltersPage: React.FC = () => {
           </button>)}
         </div>
       </div>
-      <label className="mt-7 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111] px-5 py-4 focus-within:border-[#D51F2B]/70">
-        <Search className="h-5 w-5 text-gray-500"/><input value={query} onChange={event => setQuery(event.target.value)} placeholder={isArabic ? 'ابحث عن فلتر...' : 'Search filters...'} className="w-full bg-transparent text-sm outline-none placeholder:text-gray-600"/>
+      <label className="sba-section-search mt-7 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#111] px-5 py-4 focus-within:border-[#D51F2B]/70">
+        <Search className="h-5 w-5 shrink-0 text-gray-400"/><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={isArabic ? 'ابحث عن فلتر...' : 'Search filters...'} className="w-full bg-transparent text-sm outline-none placeholder:text-gray-600"/>
       </label>
       <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(item => <article id={`featured-filter-${item.id}`} key={item.id} className="overflow-hidden rounded-[26px] border border-white/10 bg-[#121212]">

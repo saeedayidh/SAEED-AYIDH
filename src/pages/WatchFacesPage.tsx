@@ -54,9 +54,9 @@ export const WatchFacesPage: React.FC = () => {
         <span className="text-base font-bold text-gray-300">{isArabic ? 'فلترة واجهة الساعة' : 'Filter watch faces'}</span>
         <SaeedSelect className="min-w-[160px]" value={category} onChange={value=>setCategory(value as WatchFaceCategory)} label={isArabic?'التصنيف':'Category'} options={watchFaceCategories.map(item=>({value:item,label:isArabic?item:englishCategories[item]}))}/>
       </div>
-      <label className="mb-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#101010] px-5 py-4 focus-within:border-[#D51F2B]/60">
-        <Search className="h-5 w-5 text-gray-500"/>
-        <input value={query} onChange={event => setQuery(event.target.value)}
+      <label className="sba-section-search mb-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#101010] px-5 py-4 focus-within:border-[#D51F2B]/60">
+        <Search className="h-5 w-5 shrink-0 text-gray-400"/>
+        <input type="search" value={query} onChange={event => setQuery(event.target.value)}
           placeholder={isArabic ? 'ابحث عن واجهة ساعة...' : 'Search watch faces...'}
           className="w-full bg-transparent text-base text-white outline-none placeholder:text-gray-500"/>
       </label>

@@ -4,7 +4,7 @@ import { siteData } from '../data/siteData';
 import { SEO } from '../components/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaSystem } from '../components/MediaSystem';
-import { Layers, ArrowLeft, ArrowRight, CheckCircle2, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 import { useCMS } from '../context/CMSContext';
 import { useLanguage } from '../context/LanguageContext';
 import { publicEnglish } from '../i18n/publicEnglish';
@@ -110,7 +110,7 @@ export const ContentFieldDetailPage: React.FC = () => {
           <div className={isSpecialField?'flex flex-col gap-7':'flex flex-col lg:flex-row items-center justify-between gap-8'}>
             <div className={isSpecialField?'w-full space-y-4 text-start':'w-full lg:w-[60%] space-y-4 text-start'}>
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D51F2B]/15 border border-[#D51F2B]/30 text-xs font-semibold text-[#D51F2B]">
-                <Layers className="w-3.5 h-3.5" /><span>{categoryTag}</span>
+                <span>{categoryTag}</span>
               </span>
               <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">{title}</h1>
               <p className="text-base sm:text-lg text-gray-300 font-light leading-relaxed">{intro}</p>
@@ -156,7 +156,7 @@ export const ContentFieldDetailPage: React.FC = () => {
                           <div className="p-4">
                             <h4 className="font-bold text-white">{isArabic?work.title:work.titleEn}</h4>
                             <a href={work.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-3 text-xs font-bold hover:border-[#D51F2B]/60">
-                              <Play className="h-3.5 w-3.5"/>{isArabic?'تشغيل':'Play'}
+                              {isArabic?'تشغيل':'Play'}
                             </a>
                           </div>
                         </div>
@@ -189,7 +189,7 @@ export const ContentFieldDetailPage: React.FC = () => {
                           <div className="p-4">
                             <h4 className="font-bold text-white">{isArabic?work.title:work.titleEn}</h4>
                             <a href={work.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-3 text-xs font-bold hover:border-[#D51F2B]/60">
-                              <Play className="h-3.5 w-3.5"/>{isArabic?'تشغيل':'Play'}
+                              {isArabic?'تشغيل':'Play'}
                             </a>
                           </div>
                         </div>
@@ -206,7 +206,7 @@ export const ContentFieldDetailPage: React.FC = () => {
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {field.featuredItems.map((item:string, idx:number) => (
                         <li key={idx} className="flex items-center gap-2.5 p-3 rounded-xl bg-[#181818] border border-white/5 text-xs text-gray-200">
-                          <CheckCircle2 className="w-4 h-4 text-[#D51F2B] shrink-0" /><span>{tr(item, field.featuredItemsEn?.[idx])}</span>
+                          <span>{tr(item, field.featuredItemsEn?.[idx])}</span>
                         </li>
                       ))}
                     </ul>

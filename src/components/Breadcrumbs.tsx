@@ -1,7 +1,7 @@
 import { BackArrowIcon } from './SiteIcons';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Home, ChevronLeft } from 'lucide-react';
+
 
 export interface BreadcrumbItem {
   label: string;
@@ -22,7 +22,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, showBackButton 
       <ol className="flex items-center gap-2 flex-wrap">
         <li>
           <Link to="/" className="flex items-center gap-1.5 hover:text-[#D51F2B] transition-colors">
-            <Home className="w-4 h-4 text-[#D51F2B]" />
+            
             <span>الرئيسية</span>
           </Link>
         </li>
@@ -30,7 +30,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, showBackButton 
         {items.map((item, idx) => (
           <React.Fragment key={idx}>
             <li className="text-gray-600">
-              <ChevronLeft className="w-3.5 h-3.5" />
+              <span aria-hidden="true">/</span>
             </li>
             <li>
               {item.link ? (
@@ -48,7 +48,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, showBackButton 
       {/* Back Button */}
       {showBackButton && (
         <button
-          onClick={() => navigate(-1)}
+          onClick={() => window.history.state?.idx > 0 ? navigate(-1) : navigate(items.find(item=>item.link)?.link || '/')}
           className="sba-back-button"
         >
           <BackArrowIcon className="h-4 w-4" />

@@ -1,7 +1,7 @@
 import { DownloadIcon as Download } from './SiteIcons';
 import React, { useState } from 'react';
 import { VideoEmbedItem, LinkItem } from '../types';
-import { ExternalLink, Play, Image as ImageIcon, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 interface MediaSystemProps {
   singleImage?: { url: string; caption?: string };
@@ -43,7 +43,7 @@ export const MediaSystem: React.FC<MediaSystemProps> = ({
       {galleryImages && galleryImages.length > 0 && (
         <div className="space-y-3">
           <h4 className="text-sm font-bold text-gray-300 flex items-center gap-2">
-            <ImageIcon className="w-4 h-4 text-[#D51F2B]" />
+            
             <span>معرض الصور ({galleryImages.length})</span>
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -74,7 +74,7 @@ export const MediaSystem: React.FC<MediaSystemProps> = ({
             <div key={idx} className="space-y-2">
               {vid.title && (
                 <h4 className="text-sm font-bold text-gray-300 flex items-center gap-2">
-                  <Play className="w-4 h-4 text-[#D51F2B]" />
+                  
                   <span>{vid.title}</span>
                 </h4>
               )}
@@ -140,7 +140,7 @@ export const MediaSystem: React.FC<MediaSystemProps> = ({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#181818] border border-white/15 text-xs text-gray-200 hover:text-white hover:border-[#D51F2B] hover:bg-[#200507] transition-all"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-[#D51F2B]" />
+              
               <span>{link.title}</span>
               {link.badge && (
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#D51F2B]/20 text-[#D51F2B] font-semibold">

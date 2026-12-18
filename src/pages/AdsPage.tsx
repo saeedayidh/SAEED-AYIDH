@@ -1,3 +1,4 @@
+import { SaeedSelect } from '../components/SaeedSelect';
 import { BackArrowIcon } from '../components/SiteIcons';
 import { SearchIcon as Search } from '../components/SiteIcons';
 import {AdTypeFilter,matchesAdType,type AdType} from '../components/AdTypeFilter';
@@ -17,11 +18,10 @@ export function AdsPage(){
  return <div className="mx-auto max-w-7xl px-4 pb-24 pt-36 sm:px-6 lg:px-8" dir={isArabic?'rtl':'ltr'}>
  <Link to="/#saeed-ads-section" className="sba-back-button"><BackArrowIcon className="h-4 w-4 text-[#D51F2B]"/>{isArabic?'الرجوع':'Back'}</Link>
  <h1 className="mb-8 mt-8 text-center text-3xl font-black text-white sm:text-5xl">{isArabic?'سعيد ادز':'Saeed Ads'}</h1>
- <AdTypeFilter bar value={adType} onChange={setAdType}/>
- <label className="mb-6 flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-[#111] px-4 focus-within:border-[#D51F2B]/60"><Search className="h-4 w-4 shrink-0 text-gray-500"/><span className="sr-only">{isArabic?'البحث في سعيد ادز':'Search Saeed Ads'}</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={isArabic?'ابحث عن متجر أو شركة...':'Search stores or companies...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none"/></label>
- <div className="mb-8 flex flex-wrap justify-center gap-2" role="group" aria-label={isArabic?'نوع المتجر أو الشركة':'Business type'}>
- {['',...categories].map(value=><button key={value} type="button" aria-pressed={category===value} onClick={()=>setCategory(value)} className={`rounded-xl border px-4 py-2 text-sm font-bold ${category===value?'border-[#D51F2B] bg-[#D51F2B]/15 text-[#D51F2B]':'border-white/10 bg-[#111] text-gray-300'}`}>{value?(isArabic?value:ads.find(ad=>ad.category===value)?.categoryEn):(isArabic?'الكل':'All')}</button>)}
- </div>
+ <div className="mb-3 grid grid-cols-2 gap-2 sm:max-w-2xl"><AdTypeFilter bar className="min-w-0" value={adType} onChange={setAdType}/><SaeedSelect className="min-w-0" label={isArabic?'نوع المتجر أو الشركة':'Business type'} value={category} onChange={setCategory} options={['',...categories].map(value=>({value,label:value?(isArabic?value:(ads.find(ad=>ad.category===value)?.categoryEn||value)):(isArabic?'الكل':'All')}))}/></div>
+ <label className="sba-section-search mb-6 flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-[#111] px-4 focus-within:border-[#D51F2B]/60"><Search className="h-5 w-5 shrink-0 text-gray-400"/><span className="sr-only">{isArabic?'البحث في سعيد ادز':'Search Saeed Ads'}</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={isArabic?'ابحث عن متجر أو شركة...':'Search stores or companies...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none"/></label>
+ 
+
  <div className="grid gap-6 md:grid-cols-2">{visible.map(ad=><SaeedAdCard key={ad.id} ad={ad}/>)}</div>
  {!visible.length&&<p className="py-12 text-center text-gray-400">{isArabic?'لا توجد إعلانات في هذا التصنيف':'No ads in this category'}</p>}
  </div>;

@@ -68,8 +68,8 @@ export const ResourcesPage:React.FC=()=>{
     <SaeedSelect className="min-w-[160px]" value={category} onChange={value=>setCategory(value as WallpaperCategory)} label={isArabic?'التصنيف':'Category'} options={wallpaperCategories.map(cat=>({value:cat,label:isArabic?cat:englishCategories[cat]}))}/>
    </div>
 
-   <label className="mb-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#101010] px-5 py-4 focus-within:border-[#D51F2B]/60">
-    <Search className="h-5 w-5 text-gray-500"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث في الخلفيات...':'Search wallpapers...'} className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
+   <label className="sba-section-search mb-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#101010] px-5 py-4 focus-within:border-[#D51F2B]/60">
+    <Search className="h-5 w-5 shrink-0 text-gray-400"/><input type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث في الخلفيات...':'Search wallpapers...'} className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
    </label>
 
    {visible.length?<div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Mail, Phone, UserRound } from 'lucide-react';
+import { Mail, Phone, UserRound } from 'lucide-react';
 import { smartLinkPlatforms, type SmartLinkPlatform, type SmartLinkProfile, defaultSmartTheme } from '../lib/smartLinks';
 
 export function SmartPlatformIcon({ platform }: { platform: SmartLinkPlatform }) {
@@ -34,7 +34,7 @@ export function SmartLinkProfileCard({ profile, isArabic, preview = false }: { p
             style={{ background: theme.card, borderColor: `${theme.accent}${Math.round(theme.intensity * 2.55).toString(16).padStart(2, '0')}`, color: theme.text }}>
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: theme.background }}><SmartPlatformIcon platform={platform}/></span>
             <span className="min-w-0 flex-1"><span className="block text-sm font-bold">{isArabic ? platform.ar : platform.en}</span><span dir="ltr" className="block truncate text-start text-[11px]" style={{ color: theme.secondary }}>{account.value}</span></span>
-            <ArrowUpRight className="h-4 w-4 shrink-0" style={{ color: theme.accent }}/>
+            
           </a>;
         })}
         {!profile.accounts.length && <div className="rounded-2xl border border-dashed px-5 py-10 text-center text-sm leading-6" style={{ borderColor: theme.secondary, color: theme.secondary }}>{isArabic ? 'أضف حساباتك وشاهد المعاينة هنا' : 'Add accounts to see your preview here'}</div>}

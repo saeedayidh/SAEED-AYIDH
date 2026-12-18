@@ -392,3 +392,12 @@ html, body { overflow-anchor: none; }
 }
 
 .sba-select-menu[data-align-end="true"] { inset-inline-start: auto; inset-inline-end: 0; }
+
+/* Shared searches: same shape and focus treatment in all requested sections. */
+.sba-public .sba-section-search { display:flex; align-items:center; gap:.65rem; height:46px; min-height:46px; padding:0 .85rem; border:1px solid rgb(255 255 255 / .13); background:#151515; border-radius:12px; transition:border-color .18s,background-color .18s; }
+.sba-public .sba-section-search:focus-within { border-color:rgb(255 255 255 / .27); background:#191919; }
+.sba-public .sba-section-search input { min-width:0; width:100%; font-size:16px; line-height:1.5; color:#f5f5f5; outline:none!important; caret-color:#eee; }
+.sba-public .sba-section-search input::placeholder { color:#a0a0a0; }
+.sba-public .sba-section-search input::-webkit-search-cancel-button { cursor:pointer; }
+.sba-public .sba-section-search + a { min-height:46px; height:46px; }
+.sba-page-back-row { display:flex; justify-content:flex-start; width:100%; text-align:start; }

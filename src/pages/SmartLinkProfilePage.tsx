@@ -1,3 +1,4 @@
+import { PageBackButton } from '../components/PageBackButton';
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LoaderCircle } from 'lucide-react';
@@ -30,7 +31,7 @@ export function SmartLinkProfilePage() {
     return () => { document.title = originalTitle; if (favicon && originalIcon) favicon.href = originalIcon; };
   }, [profile, isArabic]);
   const theme = { ...defaultSmartTheme, ...profile?.theme };
-  return <div style={{ background: theme.background, color: theme.text }} className="min-h-screen px-4 pb-12 pt-6 font-cairo" dir={isArabic ? 'rtl' : 'ltr'}><div className="mx-auto max-w-md">
+  return <div style={{ background: theme.background, color: theme.text }} className="min-h-screen px-4 pb-12 pt-6 font-cairo" dir={isArabic ? 'rtl' : 'ltr'}><div className="mx-auto max-w-md"><PageBackButton fallback="/tools/smart-link" className="mb-6"/>
     {status === 'loading' && <div className="grid h-64 place-items-center"><LoaderCircle aria-label={isArabic ? 'جاري التحميل' : 'Loading'} className="h-7 w-7 animate-spin text-[#D51F2B]"/></div>}
     {profile && <><div className="mb-4 flex justify-end"><ShareButton title={profile.name || (isArabic ? 'روابطي' : 'My links')} url={`https://saeedbinayidh.com${profile.path}`}/></div><SmartLinkProfileCard profile={profile} isArabic={isArabic}/></>}
     {['missing', 'error'].includes(status) && <div role="alert" className="rounded-3xl border border-white/10 bg-[#111] p-8 text-center"><h1 className="text-xl font-black">{status === 'missing' ? (isArabic ? 'الرابط غير موجود' : 'Link not found') : (isArabic ? 'تعذر تحميل الصفحة' : 'Could not load this page')}</h1><p className="mt-4 text-sm text-gray-500">{isArabic ? 'راجع الرابط أو جرّب فتحه مرة ثانية.' : 'Check the address or try again.'}</p></div>}

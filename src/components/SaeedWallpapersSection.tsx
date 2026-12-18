@@ -35,8 +35,8 @@ const WallpaperCollection=({device='mobile'}:{device?:'mobile'|'desktop'})=>{con
     <div className="mb-7">
     <Link to={url} className="relative mb-3 flex w-full items-center justify-center rounded-xl border border-[#D51F2B]/55 bg-[#D51F2B]/[0.06] h-10 px-24 text-sm font-black text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:text-base">{isArabic?(desktop?'خلفية كمبيوتر':'خلفية جوال'):(desktop?'Desktop Wallpaper':'Mobile Wallpaper')}<ResourceCount count={source.length} unit="خلفية" unitEn="wallpapers" isArabic={isArabic}/></Link>
     <div className="flex w-full items-stretch gap-2 sm:gap-3">
-     <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-[#111] h-10 px-3 focus-within:border-[#D51F2B]/60 sm:px-4">
-      <Search className="h-4 w-4 shrink-0 text-gray-500"/><input aria-label={isArabic?'ابحث عن خلفية':'Search wallpapers'} value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث عن خلفية...':'Search wallpapers...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
+     <label className="sba-section-search flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-[#111] h-10 px-3 focus-within:border-[#D51F2B]/60 sm:px-4">
+      <Search className="h-5 w-5 shrink-0 text-gray-400"/><input type="search" aria-label={isArabic?'ابحث عن خلفية':'Search wallpapers'} value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث عن خلفية...':'Search wallpapers...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
      </label>
      <Link to={url} className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D51F2B]/45 h-10 px-3 text-xs font-bold text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:gap-2 sm:px-4 sm:text-sm"><span>{isArabic?'استكشف الكل':'Explore All'}</span>{isArabic?<ExploreIcon className="h-4 w-4"/>:<ExploreRightIcon className="h-4 w-4"/>}</Link>
     </div>

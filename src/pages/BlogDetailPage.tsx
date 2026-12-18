@@ -11,7 +11,7 @@ import {
   toggleDislike,
   toggleFavorite
 } from '../utils/engagement';
-import { BookOpen, Calendar, Clock, User, ThumbsDown, Quote } from 'lucide-react';
+import { Quote } from 'lucide-react';
 
 export const BlogDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -92,22 +92,22 @@ export const BlogDetailPage: React.FC = () => {
         <div className="space-y-4 text-right mb-8">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="px-3.5 py-1 rounded-full bg-[#D51F2B]/15 border border-[#D51F2B]/30 text-xs font-semibold text-[#D51F2B] flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5" />
+              
               <span>{post.category}</span>
             </span>
 
             <span className="text-xs text-gray-400 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-gray-500" />
+              
               <span>{post.date}</span>
             </span>
 
             <span className="text-xs text-gray-400 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-gray-500" />
+              
               <span>وقت القراءة: {post.readingTime}</span>
             </span>
 
             <span className="text-xs text-gray-400 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-gray-500" />
+              
               <span>الكاتب: {post.author}</span>
             </span>
           </div>
@@ -145,7 +145,7 @@ export const BlogDetailPage: React.FC = () => {
                     : 'bg-[#151515] border-white/10 text-gray-400 hover:text-white'
                 }`}
               >
-                <ThumbsDown className="w-3.5 h-3.5" />
+                
                 <span>لم يعجبني ({dislikesCount})</span>
               </button>
 
@@ -199,7 +199,7 @@ export const BlogDetailPage: React.FC = () => {
               {/* Quote Block if available */}
               {post.quotes && post.quotes[idx] && (
                 <blockquote className="p-5 my-4 rounded-xl bg-[#1c0608] border-r-4 border-[#D51F2B] flex items-start gap-3">
-                  <Quote className="w-6 h-6 text-[#D51F2B] shrink-0 mt-1" />
+                  
                   <p className="text-sm sm:text-base font-semibold text-white italic">
                     "{post.quotes[idx]}"
                   </p>
@@ -220,7 +220,7 @@ export const BlogDetailPage: React.FC = () => {
         {relatedPosts.length > 0 && (
           <div className="mt-16 pt-10 border-t border-white/10 text-right space-y-6">
             <h3 className="text-xl font-bold text-white flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[#D51F2B]" />
+              
               <span>مقالات ذات صلة</span>
             </h3>
 
