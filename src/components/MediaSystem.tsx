@@ -1,6 +1,7 @@
+import { DownloadIcon as Download } from './SiteIcons';
 import React, { useState } from 'react';
 import { VideoEmbedItem, LinkItem } from '../types';
-import { ExternalLink, Download, Play, Image as ImageIcon, X } from 'lucide-react';
+import { ExternalLink, Play, Image as ImageIcon, X } from 'lucide-react';
 
 interface MediaSystemProps {
   singleImage?: { url: string; caption?: string };

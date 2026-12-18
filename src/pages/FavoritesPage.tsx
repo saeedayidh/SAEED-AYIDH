@@ -1,3 +1,4 @@
+import { BackArrowIcon } from '../components/SiteIcons';
 import { ExploreIcon, ExploreRightIcon } from '../components/SiteIcons';
 import { HeartIcon as Heart } from '../components/SiteIcons';
 import React,{useEffect,useMemo,useState}from'react';
@@ -41,7 +42,7 @@ export const FavoritesPage:React.FC=()=>{
   const back=()=>{if(window.history.length>1)nav(-1);else nav('/')};
   return <div className="min-h-screen bg-[#080808] px-5 pb-24 pt-32" dir={isArabic?'rtl':'ltr'}>
     <div className="mx-auto max-w-7xl">
-      <div className="mb-6 flex justify-start"><button type="button" onClick={back} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#111] px-4 py-2.5 text-sm font-bold text-white transition hover:border-[#D51F2B]/60 hover:bg-[#151515]"><Home className="h-4 w-4 text-[#D51F2B]"/>{isArabic?'الرئيسية':'Home'}</button></div>
+      <div className="mb-6 flex justify-start"><button type="button" onClick={back} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#111] px-4 py-2.5 text-sm font-bold text-white transition hover:border-[#D51F2B]/60 hover:bg-[#151515]"><BackArrowIcon className="h-4 w-4 text-[#D51F2B]"/>{isArabic?'الرئيسية':'Home'}</button></div>
       <div className="mb-12 text-center"><Heart className="mx-auto h-8 w-8 fill-[#D51F2B] text-[#D51F2B]"/><h1 className="mt-3 text-4xl font-black">{isArabic?'المفضلة':'Favorites'}</h1><p className="mt-3 text-gray-500">{isArabic?'كل العناصر اللي حفظتها، مرتبة حسب أقسام الموقع.':'Everything you saved, organized by site section.'}</p></div>
       {!items.length?<div className="rounded-3xl border border-white/10 bg-[#111] p-12 text-center text-gray-500">{isArabic?'ما عندك عناصر في المفضلة إلى الآن.':'You do not have any favorites yet.'}</div>:
       <div className="space-y-14">{groups.map(group=><section key={group.key}>

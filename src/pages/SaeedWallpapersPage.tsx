@@ -1,7 +1,9 @@
+import { BackArrowIcon } from '../components/SiteIcons';
+import { DownloadIcon as Download } from '../components/SiteIcons';
 import { SearchIcon as Search } from '../components/SiteIcons';
 import React,{useState}from'react';
 import{Link,useParams}from'react-router-dom';
-import { Download, X, ArrowRight } from 'lucide-react';
+import { X } from 'lucide-react';
 import{useLanguage}from'../context/LanguageContext';
 import{saeedMobileWallpapers,saeedDesktopWallpapers}from'../data/saeedWallpapers';
 import{FavoriteButton}from'../components/FavoriteButton';
@@ -11,7 +13,7 @@ export const SaeedWallpapersPage=()=>{
  const[q,setQ]=useState('');const[selected,setSelected]=useState<string|null>(null);
  const items=(desktop?saeedDesktopWallpapers:saeedMobileWallpapers).filter(w=>w.title.includes(q.trim()));
  return <div className="min-h-screen bg-[#080808] pb-24 pt-28 text-white" dir={isArabic?'rtl':'ltr'}><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
- <Link to="/#saeed-wallpapers-section" className="sba-back-button mb-6"><ArrowRight className={isArabic?'':'rotate-180'} aria-hidden="true"/>{isArabic?'الرجوع':'Back'}</Link>
+ <Link to="/#saeed-wallpapers-section" className="sba-back-button mb-6"><BackArrowIcon className="h-4 w-4" aria-hidden="true"/>{isArabic?'الرجوع':'Back'}</Link>
  <p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic?'خلفية سعيد':'Saeed Wallpapers'}</p><h1 className="mb-7 text-4xl font-black sm:text-6xl">{isArabic?(desktop?'خلفية كمبيوتر':'خلفية جوال'):(desktop?'Desktop Wallpaper':'Mobile Wallpaper')}</h1>
  {<label className="mb-9 flex items-center gap-3 rounded-xl border border-white/10 bg-[#111] px-4 py-3"><Search className="h-4 w-4 text-gray-500"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث عن خلفية...':'Search wallpapers...'} className="min-w-0 w-full bg-transparent text-sm outline-none"/></label>}
  {items.length?<div className={`grid gap-4 ${desktop?'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3':'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'}`}>{items.map(w=><div key={w.id} id={`saeed-wallpaper-${w.id}`}><div className={`relative ${desktop?'aspect-video':'aspect-[9/16]'} overflow-hidden rounded-[22px] border border-white/10 bg-[#111]`}>

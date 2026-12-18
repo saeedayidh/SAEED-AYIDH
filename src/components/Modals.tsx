@@ -1,6 +1,7 @@
+import { DownloadIcon as Download } from './SiteIcons';
 import { MessageIcon as AlertTriangle, TicketIcon as Lightbulb, SendIcon as Send } from './SiteIcons';
 import React, { useState } from 'react';
-import { X, CheckCircle, Download } from 'lucide-react';
+import { X, CheckCircle } from 'lucide-react';
 import { Language, LegacyToolItem } from '../types';
 import { translations } from '../i18n/translations';
 

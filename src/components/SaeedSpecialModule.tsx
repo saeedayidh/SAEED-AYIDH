@@ -1,5 +1,6 @@
+import { DownloadIcon as Download } from './SiteIcons';
 import React,{useEffect,useState}from'react';
-import{Bell,Clock3,Download,ExternalLink}from'lucide-react';
+import { Bell, Clock3, ExternalLink } from 'lucide-react';
 import{FavoriteButton}from'./FavoriteButton';import{useLanguage}from'../context/LanguageContext';
 export type MetricItem={id:string;label:string;value:number;suffix?:string;enabled:boolean;order:number};
 export type ScheduleItem={id:string;kind:'video'|'live';title:string;description:string;bannerUrl?:string;date:string;time:string;countdown:string;url?:string;enabled:boolean;order:number};

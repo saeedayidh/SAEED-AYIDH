@@ -1,8 +1,9 @@
+import { FilterIcon as SlidersHorizontal, FilterIcon as ArrowDownWideNarrow } from '../components/SiteIcons';
 import { SearchIcon as Search } from '../components/SiteIcons';
 import { ResourceBackButton } from '../components/ResourceBackButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ChevronDown, SlidersHorizontal, ArrowDownWideNarrow } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { imagePrompts, selectImagePrompts, promptPlatforms, promptCategories, type PromptPlatform } from '../data/imagePromptsData';
 import { ImagePromptCarousel } from '../components/ImagePromptCarousel';

@@ -1,6 +1,7 @@
+import { BackArrowIcon } from './SiteIcons';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Home, ChevronLeft, ArrowRight } from 'lucide-react';
+import { Home, ChevronLeft } from 'lucide-react';
 
 export interface BreadcrumbItem {
   label: string;
@@ -50,7 +51,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, showBackButton 
           onClick={() => navigate(-1)}
           className="sba-back-button"
         >
-          <ArrowRight className="h-4 w-4" />
+          <BackArrowIcon className="h-4 w-4" />
           <span>الرجوع للسابقة</span>
         </button>
       )}

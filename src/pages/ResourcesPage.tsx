@@ -1,7 +1,8 @@
+import { FilterIcon as SlidersHorizontal, DownloadIcon as Download } from '../components/SiteIcons';
 import { SearchIcon as Search } from '../components/SiteIcons';
 import { ResourceBackButton } from '../components/ResourceBackButton';
 import React,{useEffect,useMemo,useState}from'react';
-import { SlidersHorizontal, ChevronDown, ChevronLeft, ChevronRight, X, Download } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import{FavoriteButton}from'../components/FavoriteButton';
 import{ShareButton}from'../components/ShareButton';
 import{useLanguage}from'../context/LanguageContext';
