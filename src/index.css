@@ -200,15 +200,40 @@ html, body { overflow-anchor: none; }
   }
   .sba-public .sba-nav-scrolled .sba-nav-shell { background: rgb(18 18 18 / .92); }
 }
-.sba-public .sba-nav-actions > :is(button,a) {
+.sba-public .sba-nav-actions { gap: 0; }
+.sba-public .sba-nav-actions > .sba-nav-control {
+  position: relative;
   display: grid;
   place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
   min-width: 44px;
   min-height: 44px;
+  padding: 0;
+  border: 0;
   border-radius: 12px;
+  background: transparent;
   color: var(--sba-ink);
+  isolation: isolate;
 }
-.sba-public .sba-nav-actions > :is(button,a):hover { background-color: rgb(255 255 255 / .09); }
+.sba-public .sba-nav-actions > .sba-nav-control::before {
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgb(255 255 255 / .15);
+  border-radius: 10px;
+  background: #111;
+  transition: border-color .2s ease, background-color .2s ease;
+  pointer-events: none;
+}
+.sba-public .sba-nav-actions > .sba-nav-control:hover::before,
+.sba-public .sba-nav-actions > .sba-nav-control[aria-expanded="true"]::before {
+  border-color: #D51F2B;
+  background: #191919;
+}
+.sba-public .sba-nav-control > svg { width: 16px; height: 16px; }
 .sba-public .sba-search-panel {
   top: calc(var(--sba-header-height, 92px) + 8px);
   border-radius: 20px;
