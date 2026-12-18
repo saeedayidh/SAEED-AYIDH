@@ -61,7 +61,7 @@ export const SaeedWallpapersSection=()=>{
  return <section id="saeed-wallpapers-section" className="relative overflow-hidden border-t border-white/5 bg-[#0B0B0B] py-20" dir={isArabic?'rtl':'ltr'}>
   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
    <div className="mb-8 text-center">
-    <p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic?'خلفيات سعيد بن عايض':'Saeed Bin Ayidh wallpapers'}</p>
+    
     <h2 className="text-3xl font-black text-white sm:text-5xl">{isArabic?'خلفيات سعيد':'Saeed Wallpapers'}</h2>
    </div>
    <div className="grid grid-cols-2 auto-rows-fr gap-2" role="group" aria-label={isArabic?'أقسام خلفيات سعيد':'Saeed wallpaper categories'}>

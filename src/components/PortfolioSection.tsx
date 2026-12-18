@@ -2,7 +2,7 @@ import {displayImage} from '../lib/displayImages';
 import React,{useEffect,useRef}from'react';
 import{Link,useLocation}from'react-router-dom';
 import{HomeBannerFrame}from'./HomeBannerFrame';
-import{Briefcase,ChevronLeft,ExternalLink}from'lucide-react';
+import{ChevronLeft,ExternalLink}from'lucide-react';
 import{useLanguage}from'../context/LanguageContext';
 import{FavoriteButton}from'./FavoriteButton';
 import{ShareButton}from'./ShareButton';
@@ -22,7 +22,7 @@ export const PortfolioSection:React.FC=()=>{const{isArabic}=useLanguage();const 
   },4600);
   return()=>window.clearInterval(timer);
  },[]);
- return <section id="portfolio-section" className="relative border-t border-white/5 bg-[#080808] py-24" dir={isArabic?'rtl':'ltr'}><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="mb-10 text-center"><div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#191919] px-4 py-1.5 text-xs font-semibold text-[#D51F2B]"><Briefcase className="h-3.5 w-3.5"/><span>{isArabic?'معرض الأعمال':'Portfolio'}</span></div><h2 className="text-3xl font-black tracking-tight text-white sm:text-5xl">{isArabic?'أعمال سعيد':'Saeed Works'}</h2><p className="mx-auto mt-4 max-w-2xl text-base font-light leading-relaxed text-[#B8B8B8] sm:text-lg">{isArabic?'أعمال ومشاريع سعيد الرقمية.':'Saeed’s digital work and projects.'}</p></div><div ref={rail} dir="ltr" role="region" aria-label={isArabic?'أعمال سعيد — اسحب لاستعراض الأعمال':'Saeed Works — swipe to browse'} tabIndex={0}
+ return <section id="portfolio-section" className="relative border-t border-white/5 bg-[#080808] py-24" dir={isArabic?'rtl':'ltr'}><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="mb-10 text-center"><h2 className="text-3xl font-black tracking-tight text-white sm:text-5xl">{isArabic?'أعمال سعيد':'Saeed Works'}</h2><p className="mx-auto mt-4 max-w-2xl text-base font-light leading-relaxed text-[#B8B8B8] sm:text-lg">{isArabic?'أعمال ومشاريع سعيد الرقمية.':'Saeed’s digital work and projects.'}</p></div><div ref={rail} dir="ltr" role="region" aria-label={isArabic?'أعمال سعيد — اسحب لاستعراض الأعمال':'Saeed Works — swipe to browse'} tabIndex={0}
  className="flex items-stretch gap-6 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
  onPointerEnter={e=>{if(e.pointerType==='mouse')paused.current=true}} onPointerLeave={()=>{paused.current=false}}
  onFocusCapture={()=>{focused.current=true}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))focused.current=false}}

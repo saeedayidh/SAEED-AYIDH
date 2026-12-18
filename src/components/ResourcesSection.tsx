@@ -63,7 +63,7 @@ export const ResourcesSection:React.FC=()=>{
   `}</style>
   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
    <div className="mb-8">
-    <p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic?'موارد مختارة لك':'Resources selected for you'}</p>
+    
     <h2 className="text-3xl font-black text-white sm:text-5xl">{isArabic?'موارد سعيد':'Saeed Resources'}</h2>
    </div>
    <div className="grid grid-cols-3 auto-rows-fr gap-2" role="group" aria-label={isArabic?'أقسام موارد سعيد':'Saeed resource categories'}>

@@ -153,3 +153,168 @@ html, body { overflow-anchor: none; }
 .sba-back-button:hover { background: #D51F2B; color: white; }
 .sba-back-button:focus-visible { outline: 2px solid #D51F2B; outline-offset: 4px; }
 .sba-back-button svg { width: 1rem; height: 1rem; flex-shrink: 0; color: currentColor; }
+
+
+/* SBA public visual refinement. Keep content opaque; glass belongs to navigation only. */
+.sba-public {
+  --sba-ink: #f5f5f5;
+  --sba-muted: #c6c6c6;
+  --sba-surface: #181818;
+  --sba-surface-raised: #222222;
+  --sba-action: #b5121b;
+  --sba-focus: #ff8990;
+  --sba-radius: 16px;
+  accent-color: var(--sba-action);
+  color: var(--sba-ink);
+}
+.sba-public ::selection {
+  background: var(--sba-action);
+  color: white;
+}
+.sba-public :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--sba-focus);
+  outline-offset: 3px;
+}
+.sba-public :is(input,textarea)::placeholder { color: #a0a0a0; opacity: 1; }
+.sba-public :is(input,textarea) { caret-color: var(--sba-focus); }
+.sba-public :is(a,button) { -webkit-tap-highlight-color: rgb(213 31 43 / .12); }
+.sba-public button:disabled { cursor: not-allowed; opacity: .55; }
+
+/* Floating translucent control surface with a readable solid fallback. */
+.sba-site-header { pointer-events: none; }
+.sba-site-header > * { pointer-events: auto; }
+.sba-public .sba-nav-shell {
+  width: min(calc(100% - 2rem), 76rem);
+  min-height: 52px;
+  background: #181818;
+  border: 1px solid rgb(255 255 255 / .13);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / .24);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .sba-public .sba-nav-shell {
+    background: rgb(24 24 24 / .84);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
+  }
+  .sba-public .sba-nav-scrolled .sba-nav-shell { background: rgb(18 18 18 / .92); }
+}
+.sba-public .sba-nav-actions > :is(button,a) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  color: var(--sba-ink);
+}
+.sba-public .sba-nav-actions > :is(button,a):hover { background-color: rgb(255 255 255 / .09); }
+.sba-public .sba-search-panel {
+  top: calc(var(--sba-header-height, 92px) + 8px);
+  border-radius: 20px;
+  background: #151515;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sba-public .sba-search-close { display:grid; place-items:center; min-width:44px; min-height:44px; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .sba-public .sba-nav-shell, .sba-public .sba-nav-scrolled .sba-nav-shell {
+    background: #151515;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: #777;
+  }
+}
+
+/* Homepage rhythm and reading hierarchy. Preserve the user-approved section sequence. */
+.sba-home .sba-hero {
+  padding-block-start: calc(var(--sba-header-height, 84px) + clamp(1.5rem, 3vw, 3rem));
+  padding-block-end: clamp(3.5rem, 6vw, 5.5rem);
+}
+.sba-home .sba-hero-title {
+  font-size: clamp(2.05rem, 4.9vw, 4.4rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sba-home[dir="rtl"] .sba-hero-title, [dir="rtl"] .sba-home .sba-hero-title { letter-spacing: normal; }
+.sba-home .sba-hero-copy { font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.9; }
+.sba-home .sba-hero-metrics > div + div { border-inline-start: 1px solid rgb(255 255 255 / .08); }
+.sba-home .sba-hero-metrics > div { padding-block: .8rem; }
+.sba-home .sba-hero-portrait { isolation: isolate; }
+.sba-home .sba-hero-portrait img { object-position: center; }
+.sba-home > div > section:not(.sba-hero) {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-top: 0;
+}
+.sba-home > div > section:not(.sba-hero) h2 {
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  line-height: 1.3;
+  font-weight: 850;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.sba-home > div > section:not(.sba-hero) > .max-w-7xl { padding-inline: clamp(1rem, 2.5vw, 2rem); }
+.sba-home > div > section > .max-w-7xl > :is(.mb-16,.mb-12,.mb-10,.mb-9,.mb-8):has(h2) {
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+}
+.sba-home > div > section > .max-w-7xl > :is(.mb-16,.mb-12,.mb-10,.mb-9,.mb-8):has(h2) p {
+  color: var(--sba-muted);
+  font-weight: 400;
+}
+.sba-home .sba-analytics-number {
+  font-size: clamp(1.55rem, 4.8vw, 2.65rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sba-home .sba-analytics-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 108px;
+  background: var(--sba-surface);
+  border: 1px solid rgb(255 255 255 / .08);
+}
+.sba-public .sba-card {
+  background: var(--sba-surface);
+  border: 1px solid rgb(255 255 255 / .08);
+  border-radius: var(--sba-radius);
+  box-shadow: none;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+.sba-public .sba-card:hover {
+  border-color: rgb(255 255 255 / .19);
+  box-shadow: none;
+  transform: none;
+}
+.sba-public .sba-btn-primary { background: var(--sba-action); box-shadow: none; }
+.sba-public .sba-btn-primary:hover { background: #c61924; box-shadow: none; transform: none; }
+.sba-public .sba-btn-secondary { background: var(--sba-surface); box-shadow: none; }
+.sba-public .sba-btn-secondary:hover { background: var(--sba-surface-raised); transform: none; }
+.sba-public button[aria-controls$="-category-content"] {
+  min-height: 48px;
+  font-weight: 700;
+  background: var(--sba-surface);
+  border-color: rgb(255 255 255 / .12);
+  color: var(--sba-ink);
+}
+.sba-public button[aria-controls$="-category-content"][aria-expanded="true"] {
+  background: var(--sba-action);
+  border-color: #db424c;
+  color: white;
+}
+.sba-public button[aria-controls$="-category-content"][aria-expanded="false"]:hover { background: var(--sba-surface-raised); }
+@media (hover: hover) and (pointer: fine) {
+  .sba-public :is(a.sba-card, [role="link"].sba-card, .sba-card.cursor-pointer):hover { transform: translateY(-2px); }
+}
+@media (max-width: 360px) {
+  .sba-public .sba-nav-shell { width: calc(100% - 1rem); padding-inline: .5rem; }
+  .sba-public .sba-nav-actions { gap: 0; }
+  .sba-public .sba-nav-shell > a img { max-width: 74px; object-fit: contain; }
+  .sba-home .sba-hero-metrics > div { padding-inline: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sba-public .sba-card:hover { transform: none; }
+  .sba-public .sba-nav-shell, .sba-public .sba-card { transition: none; }
+}

@@ -2,7 +2,7 @@ import {displayImage} from '../lib/displayImages';
 import {useState} from 'react';
 import {AdTypeFilter,matchesAdType,type AdType} from './AdTypeFilter';
 import {Link} from 'react-router-dom';
-import {ExternalLink,ChevronLeft,ChevronRight,Search} from 'lucide-react';
+import{ExternalLink,ChevronLeft,ChevronRight,Search}from'lucide-react';
 import {useCMS} from '../context/CMSContext';
 import {useLanguage} from '../context/LanguageContext';
 import {getAds,safeAdUrl,isSponsorship,type SaeedAd} from '../data/adsData';
@@ -21,7 +21,7 @@ export function SaeedAdsSection(){
  if(!ads.length)return null;
  return <section id="saeed-ads-section" className="border-t border-white/5 bg-[#0B0B0B] py-20" dir={isArabic?'rtl':'ltr'}>
  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
- <div className="mb-9 text-center"><p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic?'مساحة إعلانية':'Advertising space'}</p><h2 className="text-3xl font-black text-white sm:text-5xl">{isArabic?'سعيد ادز':'Saeed Ads'}</h2></div>
+ <div className="mb-9 text-center"><h2 className="text-3xl font-black text-white sm:text-5xl">{isArabic?'سعيد ادز':'Saeed Ads'}</h2></div>
  <div className="mb-7">
  <AdTypeFilter bar value={adType} onChange={setAdType}/>
  <div className="flex w-full items-stretch gap-2 sm:gap-3">
