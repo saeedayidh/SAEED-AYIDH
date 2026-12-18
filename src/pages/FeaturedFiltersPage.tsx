@@ -26,10 +26,10 @@ export const FeaturedFiltersPage: React.FC = () => {
     window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 100);
   }, [hash]);
   const select = (item: FeaturedFilter) => document.getElementById(`featured-filter-${item.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  return <main className="min-h-screen bg-[#090909] pb-24 pt-28 text-white" dir={isArabic ? 'rtl' : 'ltr'}>
+  return <div className="min-h-screen bg-[#090909] pb-24 pt-28 text-white" dir={isArabic ? 'rtl' : 'ltr'}>
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <ResourceBackButton/>
-      <div className="mb-10 text-center">
+      <div className="sba-page-heading mb-10 text-center">
         <p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic ? 'موارد سعيد' : 'Saeed Resources'}</p>
         <h1 className="text-3xl font-black sm:text-5xl">{isArabic ? 'فلتر مميز' : 'Featured Filters'}</h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-400">{isArabic ? '10 فلاتر صور و10 فلاتر مقاطع. حرّك الخط لمقارنة النتيجة، وحمّل ملف الفلتر لاستخدامه في محرر يدعم ملفات LUT.' : '10 photo looks and 10 video looks. Drag the line to compare, then download a LUT file for a compatible editor.'}</p>
@@ -62,5 +62,5 @@ export const FeaturedFiltersPage: React.FC = () => {
       {items.length === 0 && <p className="py-16 text-center text-sm text-gray-400">{isArabic ? 'ما لقينا فلاتر مطابقة.' : 'No matching filters found.'}</p>}
       <p className="mt-9 text-center text-xs leading-6 text-gray-500">{isArabic ? 'ملف .cube مخصص للتطبيقات التي تدعم استيراد LUT. بعض تطبيقات التواصل لا تدعم رفعه مباشرة.' : 'The .cube file works in editors with LUT import. Some social apps do not accept it directly.'}</p>
     </div>
-  </main>;
+  </div>;
 };

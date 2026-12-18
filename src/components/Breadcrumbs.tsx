@@ -17,7 +17,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, showBackButton 
   const navigate = useNavigate();
 
   return (
-    <nav className="w-full flex flex-wrap items-center justify-between gap-4 py-4 text-xs sm:text-sm text-gray-400 border-b border-white/10 mb-8" aria-label="Breadcrumb">
+    <nav className="sba-breadcrumbs w-full flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-gray-400 mb-6" aria-label="Breadcrumb">
       {/* Breadcrumb Trail */}
       <ol className="flex items-center gap-2 flex-wrap">
         <li>
@@ -52,7 +52,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, showBackButton 
           className="sba-back-button"
         >
           <BackArrowIcon className="h-4 w-4" />
-          <span>الرجوع للسابقة</span>
+          <span>الرجوع</span>
         </button>
       )}
     </nav>
