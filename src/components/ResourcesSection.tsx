@@ -32,7 +32,7 @@ const extraCategoryIds=['ipad-wallpapers','desktop-wallpapers','profile-pictures
 export const ResourcesSection:React.FC=()=>{
  const{isArabic}=useLanguage();
  const navigate=useNavigate();
- const [selected,setSelected]=useState<string|null>(null);
+ const [selected,setSelected]=useState<string|null>(resourceCategories[0][0]);
  const[q,setQ]=useState('');
  const[watchQ,setWatchQ]=useState('');
  const[filterQ,setFilterQ]=useState('');
