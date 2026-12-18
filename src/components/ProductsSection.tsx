@@ -4,7 +4,7 @@ import { BuyIcon as ShoppingCart } from './SiteIcons';
 import {displayImage} from '../lib/displayImages';
 import {useAutoScrollRail} from '../hooks/useAutoScrollRail';
 import React,{useEffect,useRef,useState}from'react';import { X } from 'lucide-react';import{Link,useNavigate}from'react-router-dom';import{useLanguage}from'../context/LanguageContext';import{useCMS}from'../context/CMSContext';import{FavoriteButton}from'./FavoriteButton';import{ShareButton}from'./ShareButton';
-const products=[
+export const products=[
 {id:'nova',title:'Nova',description:'صفحة هبوط عصرية بهوية رقمية حديثة ومتجاوبة، مناسبة لعرض مشروعك وخدماتك بصورة احترافية.',url:'https://nova.saeedbinayidh.com',image:'https://gcdn.picsart.com/editing-temp/24d91f21-07b6-4193-85f0-370547cafb69.jpeg'},
 {id:'vanta',title:'Vanta',description:'صفحة هبوط بتصميم جريء ومميز تركز على إبراز الهوية والمحتوى بطريقة بصرية احترافية.',url:'https://vanta.saeedbinayidh.com',image:'https://gcdn.picsart.com/editing-temp/75dde2d5-54bf-42e2-968c-ffbc1d1692d7.jpeg'},
 {id:'account',title:'Account',description:'صفحة هبوط شخصية تجمع معلوماتك وحساباتك وروابطك في تجربة رقمية مرتبة ومميزة.',url:'https://account.saeedbinayidh.com',image:'https://gcdn.picsart.com/editing-temp/c24050eb-65c6-4d0a-a4e7-5c19d9a0cf0b.jpeg'}
