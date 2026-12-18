@@ -131,7 +131,7 @@ export const siteData = {
       "descriptionEn": "Variety gaming, experiences and entertaining challenges.",
       "intro": "محتوى ألعاب متنوعة وتجارب وتحديات ترفيهية.",
       "introEn": "Variety gaming, experiences and entertaining challenges.",
-      "image": "/media/1789518542977-e66f403392bf0266.png",
+      "image": "/assets/saeed-extra-banner.webp",
       "categoryTag": "ألعاب وتحديات",
       "categoryTagEn": "Gaming & Challenges",
       "fullContent": "سعيد اكسترا مساحة للألعاب العامة والمتنوعة، من التجارب الجديدة إلى التحديات واللحظات الممتعة في عالم الألعاب.",
