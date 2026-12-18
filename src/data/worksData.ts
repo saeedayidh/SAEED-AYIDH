@@ -89,7 +89,7 @@ export const atharWork={
   categoryDetails:'الغموض · الجريمة · الرعب · التاريخ · القصص الإنسانية',
   categoryDetailsEn:'Mystery · Crime · Horror · History · Human stories',
   logoUrl:'https://athar.saeedbinayidh1.workers.dev/assets/logo.webp',
-  bannerUrl:'https://athar.saeedbinayidh1.workers.dev/assets/banner.webp',
+  bannerUrl:'/assets/athar-featured-banner.jpg',
   features:['عرض هوية أثر','التعريف بمجالات المحتوى والقصص'],
   featuresEn:['ATHAR brand presentation','Introduction to story and content categories'],
   accounts:[] as {platform:string;url:string}[],
