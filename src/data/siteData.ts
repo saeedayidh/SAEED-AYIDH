@@ -155,7 +155,7 @@ export const siteData = {
       "descriptionEn": "Strategy games, warfare and kingdom building.",
       "intro": "محتوى الألعاب الاستراتيجية والحروب وبناء الممالك.",
       "introEn": "Strategy games, warfare and kingdom building.",
-      "image": "/assets/saeed-rin.webp",
+      "image": "/assets/saeed-rin-banner.webp",
       "categoryTag": "ألعاب استراتيجية",
       "categoryTagEn": "Strategy Gaming",
       "fullContent": "سعيد رين يركز على الألعاب الاستراتيجية، وإدارة الممالك، والتخطيط للمعارك وتطوير الخطط في ألعاب مثل Rise of Kingdoms.",

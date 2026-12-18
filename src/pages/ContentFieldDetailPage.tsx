@@ -117,7 +117,7 @@ export const ContentFieldDetailPage: React.FC = () => {
               <div className="flex items-center gap-2"><FavoriteButton id={`content-${field.id}`} title={title} url={`/content/${slug||field.id}`} type={isArabic?'مجال':'Field'}/><ShareButton title={title} url={`/content/${slug||field.id}`}/></div>
             </div>
             <div className={isSpecialField?'w-full':'w-full lg:w-[35%] flex justify-center'}>
-              <img src={heroImage} alt={title} className={isGamingChannel?`block w-full max-h-[380px] rounded-2xl border border-white/10 shadow-2xl object-contain ${field.id==='saeed-rin'?'bg-[#222916]':'bg-[#080808]'}`:isSpecialField?'block w-full rounded-2xl border border-white/10 shadow-2xl object-cover':'w-full max-w-[320px] h-auto rounded-2xl border border-white/10 shadow-2xl object-cover'} />
+              <img src={heroImage} alt={title} className={isGamingChannel?'block h-auto w-full rounded-2xl border border-white/10 shadow-2xl':isSpecialField?'block w-full rounded-2xl border border-white/10 shadow-2xl object-cover':'w-full max-w-[320px] h-auto rounded-2xl border border-white/10 shadow-2xl object-cover'} />
             </div>
           </div>
         </div>
