@@ -10,8 +10,67 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <style>
+      #sba-loading-screen[hidden]{display:none!important}
+      #sba-loading-screen{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#080808;color:#fff;opacity:1;transition:opacity .15s ease;isolation:isolate}
+      #sba-loading-screen[data-phase="exit"]{opacity:0;pointer-events:none}
+      .sba-loader-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(70vw,260px)}
+      .sba-loader-logo{display:block;width:100%;height:auto;overflow:visible}
+      .sba-loader-progress{width:min(62%,164px);height:3px;margin-top:26px;border-radius:999px;overflow:hidden;background:#272727}
+      .sba-loader-progress-fill{height:100%;width:100%;border-radius:inherit;background:#D51F2B;transform:scaleX(.06);transform-origin:left;animation:sba-loader-grow 1.7s cubic-bezier(.15,.7,.15,1) forwards}
+      #sba-loading-screen[data-phase="complete"] .sba-loader-progress-fill,#sba-loading-screen[data-phase="exit"] .sba-loader-progress-fill{animation:none;transform:scaleX(1);transition:transform .14s ease-out}
+      #sba-loading-screen[data-mode="draw"] .sba-loader-progress{display:none}
+      #sba-loading-screen[data-mode="progress"] .sba-loader-mark{mask:none}
+      .sba-loader-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:sba-loader-draw .65s cubic-bezier(.3,.05,.5,1) forwards}
+      .sba-loader-stroke:nth-of-type(2){animation-delay:.40s;animation-duration:.60s}
+      .sba-loader-stroke:nth-of-type(3){animation-delay:.82s;animation-duration:.63s}
+      .sba-loader-stroke:nth-of-type(4){animation-delay:1.13s;animation-duration:.34s}
+      .sba-loader-mask-finish{opacity:0;animation:sba-loader-finish .18s 1.43s ease forwards}
+      @keyframes sba-loader-grow{0%{transform:scaleX(.06)}to{transform:scaleX(.88)}}
+      @keyframes sba-loader-draw{to{stroke-dashoffset:0}}
+      @keyframes sba-loader-finish{to{opacity:1}}
+      @media(prefers-reduced-motion:reduce){
+        #sba-loading-screen{transition:none}
+        .sba-loader-stroke,.sba-loader-mask-finish,.sba-loader-progress-fill{animation:none}
+        .sba-loader-mask-finish{opacity:1}
+        .sba-loader-progress-fill{transform:scaleX(.8)}
+      }
+    </style>
   </head>
   <body class="bg-[#0f0507] text-white font-cairo antialiased transition-colors duration-300 selection:bg-red-600 selection:text-white">
+    <div id="sba-loading-screen" hidden role="status" aria-live="polite" aria-label="جارٍ التحميل" data-mode="draw" data-phase="running">
+      <div class="sba-loader-inner" aria-hidden="true">
+        <svg class="sba-loader-logo" viewBox="35 57 184 119" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="sba-logo-drawing" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+              <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+                <path class="sba-loader-stroke" pathLength="1" stroke-width="20" d="M110 85 C95 74 68 81 62 97 C52 113 90 120 87 137 C84 153 58 162 49 147"/>
+                <path class="sba-loader-stroke" pathLength="1" stroke-width="19" d="M115 69 C111 98 99 123 97 139 C94 156 128 149 140 132 C152 117 133 111 117 115 C135 111 153 98 149 86 C143 76 125 85 113 92"/>
+                <path class="sba-loader-stroke" pathLength="1" stroke-width="20" d="M170 87 C161 114 152 136 132 163 M170 87 C179 111 177 135 202 151"/>
+                <path class="sba-loader-stroke" pathLength="1" stroke-width="18" d="M145 127 C166 123 189 107 209 101"/>
+              </g>
+              <rect class="sba-loader-mask-finish" x="0" y="0" width="256" height="256" fill="white"/>
+            </mask>
+          </defs>
+          <image class="sba-loader-mark" href="/assets/optimized/0b71ee5a673dcde5074b.webp" x="0" y="0" width="256" height="256" mask="url(#sba-logo-drawing)"/>
+        </svg>
+        <div class="sba-loader-progress"><div class="sba-loader-progress-fill"></div></div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var screen=document.getElementById('sba-loading-screen');
+        if(!screen||/^\/(admin|go)(\/|$)/.test(location.pathname))return;
+        var seen=false;
+        try{seen=sessionStorage.getItem('sba_loading_seen')==='1';sessionStorage.setItem('sba_loading_seen','1')}catch(e){seen=performance.getEntriesByType('navigation')[0]?.type==='reload'}
+        try{if(localStorage.getItem('sba_language')==='en')screen.setAttribute('aria-label','Loading')}catch(e){}
+        screen.dataset.mode=seen?'progress':'draw';
+        screen.hidden=false;
+        screen.dataset.started=String(performance.now());
+        // Do not leave a failed or interrupted application behind a permanent overlay.
+        window.setTimeout(function(){if(!screen.dataset.claimed)screen.hidden=true},7000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
