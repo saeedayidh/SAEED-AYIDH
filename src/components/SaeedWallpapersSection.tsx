@@ -1,7 +1,7 @@
 import {displayImage} from '../lib/displayImages';
 import React,{useCallback,useEffect,useMemo,useRef,useState}from'react';
 import{Link}from'react-router-dom';
-import{Search,ChevronLeft}from'lucide-react';
+import{Search,ChevronLeft,ChevronRight}from'lucide-react';
 import{useLanguage}from'../context/LanguageContext';
 import{useVisibleAutoplay}from'../hooks/useVisibleAutoplay';
 import{saeedMobileWallpapers,saeedDesktopWallpapers}from'../data/saeedWallpapers';
@@ -23,25 +23,20 @@ const WallpaperCollection=({device='mobile'}:{device?:'mobile'|'desktop'})=>{con
  const offsets=featured.length===1?[0]:featured.length===2?[0,1]:featured.length===3?[-1,0,1]:featured.length===4?[-1,0,1,2]:[-2,-1,0,1,2];
  const cards=featured.length?offsets.map(offset=>({offset,w:featured[(active+offset+featured.length)%featured.length]})):[];
  const endDrag=(x:number)=>{if(startX===null)return;const d=x-startX;dragged.current=Math.abs(d)>20;if(d<-35)move('next');else if(d>35)move('prev');setStartX(null)};
- return <div className={desktop?"mt-14 border-t border-white/5 pt-12":""} dir={isArabic?'rtl':'ltr'}>
+ return <div dir={isArabic?'rtl':'ltr'}>
   <style>{`
    @keyframes resourceNext{0%{opacity:.72;transform:translateX(28px)}100%{opacity:1;transform:translateX(0)}}
    @keyframes resourcePrev{0%{opacity:.72;transform:translateX(-28px)}100%{opacity:1;transform:translateX(0)}}
    .resource-carousel-next{animation:resourceNext 1.1s cubic-bezier(.22,.75,.25,1)}
    .resource-carousel-prev{animation:resourcePrev 1.1s cubic-bezier(.22,.75,.25,1)}
   `}</style>
-  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-   {!desktop&&<div className="mb-8 text-center">
-    <p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic?'خلفيات سعيد بن عايض':'Saeed Bin Ayidh wallpapers'}</p>
-    <h2 className="text-3xl font-black text-white sm:text-5xl">{isArabic?'خلفية سعيد':'Saeed Wallpapers'}</h2>
-   </div>}
-   <div className="mb-7">
+    <div className="mb-7">
     <Link to={url} className="relative mb-3 flex w-full items-center justify-center rounded-xl border border-[#D51F2B]/55 bg-[#D51F2B]/[0.06] h-10 px-24 text-sm font-black text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:text-base">{isArabic?(desktop?'خلفية كمبيوتر':'خلفية جوال'):(desktop?'Desktop Wallpaper':'Mobile Wallpaper')}<ResourceCount count={source.length} unit="خلفية" unitEn="wallpapers" isArabic={isArabic}/></Link>
     <div className="flex w-full items-stretch gap-2 sm:gap-3">
      <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-[#111] h-10 px-3 focus-within:border-[#D51F2B]/60 sm:px-4">
-      <Search className="h-4 w-4 shrink-0 text-gray-500"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث عن خلفية...':'Search wallpapers...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
+      <Search className="h-4 w-4 shrink-0 text-gray-500"/><input aria-label={isArabic?'ابحث عن خلفية':'Search wallpapers'} value={q} onChange={e=>setQ(e.target.value)} placeholder={isArabic?'ابحث عن خلفية...':'Search wallpapers...'} className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-gray-600"/>
      </label>
-     <Link to={url} className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D51F2B]/45 h-10 px-3 text-xs font-bold text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:gap-2 sm:px-4 sm:text-sm"><span>{isArabic?'استكشف الكل':'Explore All'}</span><ChevronLeft className="h-4 w-4"/></Link>
+     <Link to={url} className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-[#D51F2B]/45 h-10 px-3 text-xs font-bold text-[#ED1C2E] transition hover:bg-[#D51F2B] hover:text-white sm:gap-2 sm:px-4 sm:text-sm"><span>{isArabic?'استكشف الكل':'Explore All'}</span>{isArabic?<ChevronLeft className="h-4 w-4"/>:<ChevronRight className="h-4 w-4"/>}</Link>
     </div>
    </div>
    {cards.length?<div ref={autoplay} className={`relative mx-auto w-full touch-pan-y select-none overflow-hidden ${desktop?'h-[240px] max-w-[900px] sm:h-[330px]':'h-[330px] max-w-[650px] sm:h-[410px]'}`}
@@ -58,6 +53,22 @@ const WallpaperCollection=({device='mobile'}:{device?:'mobile'|'desktop'})=>{con
     </div>
    </div>:<div className="grid h-[260px] place-items-center text-sm text-gray-500">{isArabic?'ما لقينا خلفيات مطابقة.':'No matching wallpapers found.'}</div>}
 
-</div></div>;};
-export const SaeedWallpapersSection=()=>{const{isArabic}=useLanguage();return <section id="saeed-wallpapers-section" className="relative overflow-hidden border-t border-white/5 bg-[#0B0B0B] py-20" dir={isArabic?'rtl':'ltr'}><WallpaperCollection/><WallpaperCollection device="desktop"/></section>;};
+</div>;};
+const wallpaperCategories=[['mobile','خلفية جوال','Mobile Wallpaper'],['desktop','خلفية كمبيوتر','Desktop Wallpaper']] as const;
+export const SaeedWallpapersSection=()=>{
+ const{isArabic}=useLanguage();
+ const[selected,setSelected]=useState<'mobile'|'desktop'|null>(wallpaperCategories[0][0]);
+ return <section id="saeed-wallpapers-section" className="relative overflow-hidden border-t border-white/5 bg-[#0B0B0B] py-20" dir={isArabic?'rtl':'ltr'}>
+  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+   <div className="mb-8 text-center">
+    <p className="mb-2 text-xs font-bold text-[#D51F2B]">{isArabic?'خلفيات سعيد بن عايض':'Saeed Bin Ayidh wallpapers'}</p>
+    <h2 className="text-3xl font-black text-white sm:text-5xl">{isArabic?'خلفيات سعيد':'Saeed Wallpapers'}</h2>
+   </div>
+   <div className="grid grid-cols-2 auto-rows-fr gap-2" role="group" aria-label={isArabic?'أقسام خلفيات سعيد':'Saeed wallpaper categories'}>
+    {wallpaperCategories.map(([id,ar,en])=><button key={id} type="button" aria-expanded={selected===id} aria-controls="wallpaper-category-content" onClick={()=>setSelected(current=>current===id?null:id)} className={`min-h-12 min-w-0 rounded-xl border px-1.5 py-3 text-xs font-bold leading-tight transition-colors sm:px-3 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}>{isArabic?ar:en}</button>)}
+   </div>
+   <div id="wallpaper-category-content" hidden={!selected} className="mt-7">{selected&&<WallpaperCollection key={selected} device={selected}/>}</div>
+  </div>
+ </section>;
+};
 import {ResourceCount} from './ResourceCount';
