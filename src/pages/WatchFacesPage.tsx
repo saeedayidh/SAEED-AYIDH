@@ -1,8 +1,9 @@
-import { DownloadIcon as Download, FilterIcon as SlidersHorizontal } from '../components/SiteIcons';
+import { SaeedSelect } from '../components/SaeedSelect';
+import { DownloadIcon as Download } from '../components/SiteIcons';
 import { SearchIcon as Search } from '../components/SiteIcons';
 import { ResourceBackButton } from '../components/ResourceBackButton';
 import React, { useEffect, useMemo, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { FavoriteButton } from '../components/FavoriteButton';
 import { ShareButton } from '../components/ShareButton';
@@ -51,18 +52,7 @@ export const WatchFacesPage: React.FC = () => {
       </div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-7">
         <span className="text-base font-bold text-gray-300">{isArabic ? 'فلترة واجهة الساعة' : 'Filter watch faces'}</span>
-        <label className="relative inline-flex min-w-[160px] items-center gap-2 rounded-xl border border-[#D51F2B]/60 bg-[#121212] px-4 py-3 text-white focus-within:ring-2 focus-within:ring-[#D51F2B]">
-          <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#D51F2B]"/>
-          <span className="sr-only">{isArabic ? 'التصنيف' : 'Category'}</span>
-          <select value={category} onChange={event => setCategory(event.target.value as WatchFaceCategory)}
-            className="w-full cursor-pointer appearance-none bg-transparent ps-1 pe-5 text-sm font-bold outline-none">
-            {watchFaceCategories.map(item =>
-              <option key={item} value={item} className="bg-[#121212] text-white">
-                {isArabic ? item : englishCategories[item]}
-              </option>)}
-          </select>
-          <ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-gray-400"/>
-        </label>
+        <SaeedSelect className="min-w-[160px]" value={category} onChange={value=>setCategory(value as WatchFaceCategory)} label={isArabic?'التصنيف':'Category'} options={watchFaceCategories.map(item=>({value:item,label:isArabic?item:englishCategories[item]}))}/>
       </div>
       <label className="mb-9 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#101010] px-5 py-4 focus-within:border-[#D51F2B]/60">
         <Search className="h-5 w-5 text-gray-500"/>

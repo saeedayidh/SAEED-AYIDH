@@ -69,7 +69,7 @@ export const SaeedWallpapersSection=()=>{
    <div className="grid grid-cols-2 auto-rows-fr gap-2" role="group" aria-label={isArabic?'أقسام خلفيات سعيد':'Saeed wallpaper categories'}>
     {wallpaperCategories.map(([id,ar,en])=><button key={id} type="button" aria-expanded={selected===id} aria-controls="wallpaper-category-content" onClick={()=>setSelected(current=>current===id?null:id)} className={`min-h-12 min-w-0 rounded-xl border px-1.5 py-3 text-xs font-bold leading-tight transition-colors sm:px-3 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}>{isArabic?ar:en}</button>)}
    </div>
-   <div id="wallpaper-category-content" hidden={!selected} className="mt-7">{selected&&<WallpaperCollection key={selected} device={selected}/>}</div>
+   <div id="wallpaper-category-content" hidden={!selected} key={selected || "closed"} className="sba-category-panel mt-7">{selected&&<WallpaperCollection key={selected} device={selected}/>}</div>
   </div>
  </section>;
 };

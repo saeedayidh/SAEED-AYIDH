@@ -1,9 +1,8 @@
-import { FilterIcon as SlidersHorizontal, FilterIcon as ArrowDownWideNarrow } from '../components/SiteIcons';
+import { SaeedSelect } from '../components/SaeedSelect';
 import { SearchIcon as Search } from '../components/SiteIcons';
 import { ResourceBackButton } from '../components/ResourceBackButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { imagePrompts, selectImagePrompts, promptPlatforms, promptCategories, type PromptPlatform } from '../data/imagePromptsData';
 import { ImagePromptCarousel } from '../components/ImagePromptCarousel';
@@ -34,8 +33,8 @@ export function ImagePromptsPage() {
     {platform === 'claude' && <p className="mb-6 rounded-2xl border border-white/10 bg-[#111] p-4 text-xs leading-7 text-gray-400">{isArabic ? 'كلود يساعدك على إعداد وصياغة البرومبت. بعد ذلك استخدم النص مع أداة توليد صور؛ هذه البرومبتات لا تفترض أن كلود يولّد صورًا فوتوغرافية مباشرة.' : 'Claude helps prepare and refine the prompt. Use the result with an image-generation tool; these prompts do not assume native photo generation in Claude.'}</p>}
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6">
       <div className="flex flex-wrap gap-3">
-        <label className="relative flex min-w-40 items-center gap-2 rounded-xl border border-[#D51F2B]/50 bg-[#111] px-4 py-3"><SlidersHorizontal className="h-4 w-4 text-[#D51F2B]"/><span className="sr-only">{isArabic ? 'التصنيف' : 'Category'}</span><select value={category} onChange={event => setCategory(event.target.value)} className="w-full appearance-none bg-transparent pe-5 text-sm font-bold outline-none">{promptCategories.map(item => <option key={item.id} value={item.id} className="bg-[#111]">{isArabic ? item.ar : item.en}</option>)}</select><ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-gray-500"/></label>
-        <label className="relative flex items-center gap-2 rounded-xl border border-white/10 bg-[#111] px-4 py-3"><ArrowDownWideNarrow className="h-4 w-4 text-gray-500"/><span className="sr-only">{isArabic ? 'الترتيب' : 'Sort'}</span><select value={sort} onChange={event => setSort(event.target.value)} className="appearance-none bg-transparent pe-5 text-sm outline-none"><option value="featured" className="bg-[#111]">{isArabic ? 'المميزة أولًا' : 'Featured first'}</option><option value="name" className="bg-[#111]">{isArabic ? 'حسب الاسم' : 'By name'}</option></select><ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-gray-500"/></label>
+        <SaeedSelect className="min-w-40" value={category} onChange={setCategory} label={isArabic?'التصنيف':'Category'} options={promptCategories.map(item=>({value:item.id,label:isArabic?item.ar:item.en}))}/>
+        <SaeedSelect value={sort} onChange={setSort} label={isArabic?'الترتيب':'Sort'} options={[{value:'featured',label:isArabic?'المميزة أولًا':'Featured first'},{value:'name',label:isArabic?'حسب الاسم':'By name'}]}/>
       </div>
       <div className="flex items-center gap-2 text-xs text-gray-500"><span>{isArabic ? 'لغة البرومبت' : 'Prompt language'}</span>{(['ar', 'en'] as const).map(value => <button type="button" key={value} onClick={() => setLanguage(value)} aria-pressed={language === value} className={`rounded-lg border px-3 py-2 ${language === value ? 'border-[#D51F2B] text-white' : 'border-white/10'}`}>{value === 'ar' ? 'عربي' : 'English'}</button>)}</div>
     </div>

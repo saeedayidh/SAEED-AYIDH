@@ -6,8 +6,8 @@ export function SmartPlatformIcon({ platform }: { platform: SmartLinkPlatform })
   const [failed, setFailed] = React.useState(false);
   if (platform.icon === 'phone') return <Phone className="h-5 w-5 text-[#D51F2B]"/>;
   if (platform.icon === 'mail') return <Mail className="h-5 w-5 text-[#D51F2B]"/>;
-  const src = platform.id === 'linkedin' ? 'https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/linkedin.svg' : `https://cdn.simpleicons.org/${platform.icon}/D51F2B`;
-  return failed ? <span className="text-xs font-black text-[#D51F2B]">{platform.en.slice(0, 2)}</span> : <img src={src} alt="" aria-hidden="true" onError={() => setFailed(true)} className="h-5 w-5 object-contain" style={platform.id === 'linkedin' ? { filter: 'invert(22%) sepia(90%) saturate(3242%) hue-rotate(339deg)' } : undefined}/>;
+  const src = platform.id === 'linkedin' ? '/assets/linkedin-sba.svg' : `https://cdn.simpleicons.org/${platform.icon}/D51F2B`;
+  return failed ? <span className="text-xs font-black text-[#D51F2B]">{platform.en.slice(0, 2)}</span> : <img src={src} alt="" aria-hidden="true" onError={() => setFailed(true)} className="h-5 w-5 object-contain"/>;
 }
 
 export function SmartLinkProfileCard({ profile, isArabic, preview = false }: { profile: SmartLinkProfile; isArabic: boolean; preview?: boolean }) {

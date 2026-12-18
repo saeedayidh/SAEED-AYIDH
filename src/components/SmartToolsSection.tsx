@@ -20,9 +20,9 @@ export function SmartToolsSection() {
       
       <h2 className="mb-9 text-center text-3xl font-black text-white sm:text-5xl">{isArabic ? 'أدوات سعيد' : 'Saeed Tools'}</h2>
       <div className="grid grid-cols-6 auto-rows-fr gap-2" role="group" aria-label={isArabic?'أقسام أدوات سعيد':'Saeed tool categories'}>
-        {categories.map((tool,index)=><button key={tool.id} type="button" aria-expanded={selected===tool.id} aria-controls="tool-category-content" onClick={()=>activate(tool.id)} className={`${index<3?'col-span-2':'col-span-3'} min-h-12 min-w-0 rounded-xl border px-1.5 py-3 text-xs font-bold leading-tight transition-colors sm:px-3 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===tool.id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}><span className="flex items-center justify-center gap-1.5">{tool.id!=='hashtag-generator'&&<ToolIcon id={tool.id} className="h-4 w-4 shrink-0"/>}{isArabic?tool.ar:tool.en}</span></button>)}
+        {categories.map((tool,index)=><button key={tool.id} type="button" aria-expanded={selected===tool.id} aria-controls="tool-category-content" onClick={()=>activate(tool.id)} className={`${index<3?'col-span-2':'col-span-3'} min-h-12 min-w-0 rounded-xl border px-1.5 py-3 text-xs font-bold leading-tight transition-colors sm:px-3 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D51F2B] ${selected===tool.id?'border-[#D51F2B] bg-[#D51F2B] text-white':'border-white/10 bg-[#111] text-gray-200 hover:border-[#D51F2B]/60 hover:text-white'}`}>{isArabic?tool.ar:tool.en}</button>)}
       </div>
-      <div id="tool-category-content" hidden={!selected} className="mx-auto mt-7 max-w-3xl">
+      <div id="tool-category-content" hidden={!selected} key={selected || "closed"} className="sba-category-panel mx-auto mt-7 max-w-3xl">
         {selected&&<div className="grid gap-5">
         {creatorTools.filter(tool=>tool.id===selected).map(toolCard)}
         {selected==='smart-link'&&<Link to="/tools/smart-link" className="group relative flex min-w-0 flex-col overflow-hidden rounded-[30px] border border-[#D51F2B]/30 bg-[#111] p-7 sm:p-9">

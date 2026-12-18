@@ -7,12 +7,12 @@ instagram:'https://cdn.simpleicons.org/instagram/D51F2B',
 x:'https://cdn.simpleicons.org/x/D51F2B',
 threads:'https://cdn.simpleicons.org/threads/D51F2B',
 facebook:'https://cdn.simpleicons.org/facebook/D51F2B',
-linkedin:'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linkedin.svg',
+linkedin:'/assets/linkedin-sba.svg',
 whatsapp:'https://cdn.simpleicons.org/whatsapp/D51F2B',
 youtube:'https://cdn.simpleicons.org/youtube/D51F2B',
 telegram:'https://cdn.simpleicons.org/telegram/D51F2B'
 };
-const BrandIcon=({name}:{name:string})=>{const n=String(name||'').toLowerCase(),src=officialBrandIcons[n];return src?<img src={src} alt="" aria-hidden="true" className="h-5 w-5 object-contain" style={n==='linkedin'?{filter:'brightness(0) saturate(100%) invert(21%) sepia(95%) saturate(3690%) hue-rotate(343deg) brightness(91%) contrast(92%)'}:undefined}/>:null};
+const BrandIcon=({name}:{name:string})=>{const n=String(name||'').toLowerCase(),src=officialBrandIcons[n];return src?<img src={src} alt="" aria-hidden="true" className="h-5 w-5 object-contain"/>:null};
 const IconRow=({items}:{items:any[]})=>items.length?<div className="flex flex-wrap items-center justify-center gap-2.5">{items.map((a:any)=><a key={a.id} href={a.url} target="_blank" rel="noopener noreferrer" aria-label={a.platform||a.name||'Social'} title={a.platform||a.name||''} className="sba-social-control flex h-11 w-11 items-center justify-center rounded-xl bg-[#191919] transition hover:bg-[#2A2021]"><BrandIcon name={a.platform||a.name}/></a>)}</div>:null;
 const AnimatedNumber=({value,label}:{value:number;label:string})=>{const[n,setN]=useState(0);useEffect(()=>{let raf=0;const start=performance.now(),duration=900;const tick=(now:number)=>{const p=Math.min(1,(now-start)/duration);setN(Math.round(value*(1-Math.pow(1-p,3))));if(p<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf)},[value]);return <div className="min-w-0 flex-1 px-2 py-2 text-center"><div className="text-lg font-black leading-none tabular-nums text-white">{n}</div><div className="mt-1 text-[10px] font-semibold leading-relaxed text-gray-300 sm:text-xs">{label}</div></div>};
 const SaeedNumbers=({services,products,works,fields,isArabic}:{services:number;products:number;works:number;fields:number;isArabic:boolean})=><div className="sba-hero-metrics mx-auto grid w-full max-w-[480px] grid-cols-4 items-stretch overflow-hidden rounded-2xl bg-[#191919]" dir={isArabic?'rtl':'ltr'}><AnimatedNumber value={services} label={isArabic?'خدمات سعيد':'Saeed Services'}/><AnimatedNumber value={products} label={isArabic?'منتجات سعيد':'Saeed Products'}/><AnimatedNumber value={works} label={isArabic?'أعمال سعيد':'Saeed Works'}/><AnimatedNumber value={fields} label={isArabic?'مجالات سعيد':'Saeed Fields'}/></div>;
